@@ -8,7 +8,7 @@ var options_instance = packed_scene.instantiate()
 func _on_play_pressed() -> void:
 	# When play button is pressed, the current scene changes to arena 1.
 	
-	get_tree().change_scene_to_file("res://Scenes/Zones/Zone1/Arenas/arena_3.tscn")
+	get_tree().change_scene_to_file("res://Scenes/Prefabs/LevelManagement/GameManager.tscn")
 
 
 func _on_options_pressed() -> void:

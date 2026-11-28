@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cx4iy1x5tmlum"]
+
+[ext_resource type="Script" uid="uid://c26yjjcfcvx7j" path="res://Scripts/LevelStuff/level_transition.gd" id="1_f7qob"]
+[ext_resource type="SphereMesh" uid="uid://cbtu3w8q3rgqo" path="res://Assets/Meshes/Collisions/portal.tres" id="2_kdwoy"]
+[ext_resource type="Shape3D" uid="uid://dvi60bj3riykv" path="res://Assets/Meshes/Collisions/level_transition.tres" id="3_smpgs"]
+
+[node name="LevelTransitioner" type="Node3D" unique_id=68333665]
+script = ExtResource("1_f7qob")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2006911033]
+mesh = ExtResource("2_kdwoy")
+
+[node name="TeleportCollision" type="Area3D" parent="." unique_id=304677980]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleportCollision" unique_id=763020624]
+shape = ExtResource("3_smpgs")

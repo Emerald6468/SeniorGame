@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://bjl1p1fviswuf" path="res://Scenes/Prefabs/Enemies/Wisp.tscn" id="15_rx1xj"]
 [ext_resource type="PackedScene" uid="uid://d20bamxgu5rol" path="res://Scenes/Prefabs/Enemies/Grunt.tscn" id="16_wsy6g"]
 [ext_resource type="PackedScene" uid="uid://g667snc5tigf" path="res://Scenes/Prefabs/Buildings/timber1.tscn" id="22_mvblb"]
+[ext_resource type="PackedScene" uid="uid://cx4iy1x5tmlum" path="res://Scenes/Zones/LevelTransitioner.tscn" id="25_anvcn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xhtoe"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -72,7 +73,7 @@ albedo_texture = ExtResource("7_8xkb6")
 metallic_specular = 0.0
 texture_filter = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anvcn"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a5gp8"]
 resource_local_to_scene = true
 resource_name = "openPBR_shader1"
 cull_mode = 2
@@ -81,7 +82,7 @@ albedo_texture = ExtResource("10_a5gp8")
 metallic_specular = 0.0
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a5gp8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3g58e"]
 resource_local_to_scene = true
 resource_name = "openPBR_shader1"
 cull_mode = 2
@@ -270,7 +271,6 @@ size = Vector2(5, 15.5)
 [node name="Hall1" type="Node3D" unique_id=2014480433]
 script = ExtResource("1_qkp64")
 auto_complete = true
-waves = 1
 
 [node name="EndPoint" parent="." unique_id=401920304 instance=ExtResource("3_mvblb")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -85.016106, -0.2625084, 214.56194)
@@ -1137,22 +1137,22 @@ surface_material_override/1 = SubResource("StandardMaterial3D_mvblb")
 surface_material_override/3 = SubResource("StandardMaterial3D_qkp64")
 
 [node name="BayWindow_s" parent="buildings/rowhouse13" index="15" unique_id=280203261]
-surface_material_override/0 = SubResource("StandardMaterial3D_anvcn")
+surface_material_override/0 = SubResource("StandardMaterial3D_a5gp8")
 
 [node name="BayWindow1" parent="buildings/rowhouse13" index="16" unique_id=272502804]
-surface_material_override/0 = SubResource("StandardMaterial3D_a5gp8")
+surface_material_override/0 = SubResource("StandardMaterial3D_3g58e")
 
 [node name="BayWindow2" parent="buildings/rowhouse13" index="17" unique_id=871362515]
-surface_material_override/0 = SubResource("StandardMaterial3D_a5gp8")
+surface_material_override/0 = SubResource("StandardMaterial3D_3g58e")
 
 [node name="BayWindow3" parent="buildings/rowhouse13" index="18" unique_id=1468110056]
-surface_material_override/0 = SubResource("StandardMaterial3D_a5gp8")
+surface_material_override/0 = SubResource("StandardMaterial3D_3g58e")
 
 [node name="BayWindow4" parent="buildings/rowhouse13" index="19" unique_id=128895483]
-surface_material_override/0 = SubResource("StandardMaterial3D_a5gp8")
+surface_material_override/0 = SubResource("StandardMaterial3D_3g58e")
 
 [node name="BayWindow5" parent="buildings/rowhouse13" index="20" unique_id=1218746371]
-surface_material_override/0 = SubResource("StandardMaterial3D_a5gp8")
+surface_material_override/0 = SubResource("StandardMaterial3D_3g58e")
 
 [node name="rowhouse16" parent="buildings" unique_id=888859191 instance=ExtResource("5_xumb4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.999992, 0, -88.5)
@@ -1383,5 +1383,10 @@ material = SubResource("StandardMaterial3D_rx1xj")
 
 [node name="MeshInstance3D" parent="." unique_id=172679901 instance=ExtResource("22_mvblb")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -33.024727, 0, 123.71478)
+
+[node name="LevelTransitioner" parent="." unique_id=68333665 instance=ExtResource("25_anvcn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.31575, 3.722598, 214.33571)
+CurrentZone = NodePath("..")
+Destination = "Hub"
 
 [editable path="buildings/rowhouse13"]

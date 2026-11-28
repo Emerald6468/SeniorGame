@@ -1,9 +1,10 @@
 extends Node3D
 
-const HUB = preload("uid://diulqm3vqe1jy")
-const ZONE_1_MANAGER = preload("uid://c5h83toc0iak4")
+#const HUB = preload("res://Scenes/Zones/Hub/hub_blockout_v2.tscn")
+#const ZONE_1_MANAGER = preload("res://Scenes/Zones/Zone1/Zone1Manager.tscn")
 
-
+var HUB
+var ZONE_1_MANAGER
 
 
 @export_node_path var CurrentZone
@@ -12,7 +13,13 @@ const ZONE_1_MANAGER = preload("uid://c5h83toc0iak4")
 @onready var teleport_collision: Area3D = $TeleportCollision
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	HUB = load("res://Scenes/Zones/Hub/hub_blockout_v2.tscn")
+	ZONE_1_MANAGER = load("res://Scenes/Zones/Zone1/Zone1Manager.tscn")
+	print("IM HERE")
+	if get_node(CurrentZone) is Level:
+		CurrentZone = find_zone()
+		print("ZONE" + str(CurrentZone))
+	else: CurrentZone = get_node(CurrentZone)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,13 +30,21 @@ func _process(delta: float) -> void:
 			if body is Player:
 				teleport()
 
+func find_zone():
+	var zone = get_node(CurrentZone).get_parent()
+	#zone = zone.name
+	return zone
 func teleport():
 	match Destination:
 		"Hub":
-			pass
+			var hub = HUB.instantiate()
+			CurrentZone.add_sibling(hub)
+			print("heading to hub")
+			CurrentZone.queue_free()
 		"Zone1":
 			var zone1 = ZONE_1_MANAGER.instantiate()
-			get_node(CurrentZone).add_sibling(zone1)
-			get_node(CurrentZone).queue_free()
+			CurrentZone.add_sibling(zone1)
+			print("heading to zone1")
+			CurrentZone.queue_free()
 		"Tutorial":
 			pass

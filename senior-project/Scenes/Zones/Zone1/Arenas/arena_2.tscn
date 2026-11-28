@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="8_td08v"]
 [ext_resource type="Material" uid="uid://c3r5f45advnws" path="res://Assets/Textures/grass1.tres" id="9_v8jaq"]
 [ext_resource type="PackedScene" uid="uid://wy0vgdc6rfum" path="res://Scenes/Prefabs/Enemies/Nest.tscn" id="10_8ixhd"]
+[ext_resource type="PackedScene" uid="uid://cx4iy1x5tmlum" path="res://Scenes/Zones/LevelTransitioner.tscn" id="11_7xt11"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhtoe"]
 albedo_texture = ExtResource("1_y8kri")
@@ -790,3 +791,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.788717, 1.0280528, 62.7988
 
 [node name="Nest3" parent="." unique_id=1551143436 instance=ExtResource("10_8ixhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.452969, 1.6742368, 65.56065)
+
+[node name="LevelTransitioner" parent="." unique_id=68333665 instance=ExtResource("11_7xt11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.624255, 3.9525304, 113.47003)
+CurrentZone = NodePath("..")
+Destination = "Hub"

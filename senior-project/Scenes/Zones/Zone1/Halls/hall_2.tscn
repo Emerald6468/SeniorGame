@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://byo2rsevsvsjv" path="res://Scripts/LevelStuff/level_manager.gd" id="1_yoqnx"]
 [ext_resource type="Texture2D" uid="uid://c50dme8fkyjf1" path="res://Assets/Placeholder/templategrid_albedo.png" id="2_0saif"]
 [ext_resource type="PackedScene" uid="uid://ckngpwo4l44fc" path="res://Scenes/Prefabs/LevelManagement/end_point.tscn" id="3_0saif"]
+[ext_resource type="PackedScene" uid="uid://cx4iy1x5tmlum" path="res://Scenes/Zones/LevelTransitioner.tscn" id="5_r1d8v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yoqnx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -421,3 +422,8 @@ material = SubResource("StandardMaterial3D_r1d8v")
 
 [node name="EndPoint" parent="." unique_id=401920304 instance=ExtResource("3_0saif")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 15.689607, -0.17985058, 238.30234)
+
+[node name="LevelTransitioner" parent="." unique_id=68333665 instance=ExtResource("5_r1d8v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.17419, 3.7602882, 240.98106)
+CurrentZone = NodePath("..")
+Destination = "Hub"

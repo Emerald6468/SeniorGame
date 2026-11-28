@@ -74,6 +74,7 @@
 [ext_resource type="ArrayMesh" uid="uid://bmj15bynv2dxg" path="res://Assets/Meshes/Props/Bench1a.glb" id="72_a08ac"]
 [ext_resource type="MultiMesh" uid="uid://cpe3wx3fsqsta" path="res://Assets/MultiMeshes/Grass2.tres" id="73_o7sq3"]
 [ext_resource type="PackedScene" uid="uid://wy0vgdc6rfum" path="res://Scenes/Prefabs/Enemies/Nest.tscn" id="74_r7sbx"]
+[ext_resource type="PackedScene" uid="uid://cx4iy1x5tmlum" path="res://Scenes/Zones/LevelTransitioner.tscn" id="75_o7sq3"]
 
 [sub_resource type="Environment" id="Environment_dyiuk"]
 background_mode = 2
@@ -2940,6 +2941,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.575529, 9.944597, 36.34457
 
 [node name="Nest3" parent="." unique_id=1272043678 instance=ExtResource("74_r7sbx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.424124, 2.77658, 20.59526)
+
+[node name="LevelTransitioner" parent="." unique_id=68333665 instance=ExtResource("75_o7sq3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38882065, 3.4199739, 76.235954)
+CurrentZone = NodePath("..")
+Destination = "Hub"
 
 [editable path="EnemyWalker012"]
 [editable path="EnemyWalker012/EnemyEye02"]

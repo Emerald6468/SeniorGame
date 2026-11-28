@@ -37,14 +37,14 @@ func spawn_wave():
 	nest_list.shuffle()
 	for i in range(enemy_per_wave):
 		nest_list[i].spawner()
-		print("i spawned")
+		#print("i spawned")
 		
 func multi_waves():
 	for i in range(waves):
 		spawn_wave()
 		await get_tree().create_timer(wave_time).timeout
-		print("wave done")
-	print("done spawning")
+		#print("wave done")
+	#print("done spawning")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

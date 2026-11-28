@@ -86,6 +86,13 @@ func spawn_levels():
 			new_level.get_node("Player").queue_free()
 			new_level.get_node("DirectionalLight3D").queue_free()
 			new_level.get_node("WorldEnvironment").queue_free()
+		if s_num != level_length - 1:
+			new_level.get_node("LevelTransitioner").queue_free()
+			pass
+		else: 
+			new_level.get_node("LevelTransitioner").hide()
+			pass
+			
 		new_level.global_position = next_position
 		new_level.global_rotation = next_rotation
 		#match s_num:

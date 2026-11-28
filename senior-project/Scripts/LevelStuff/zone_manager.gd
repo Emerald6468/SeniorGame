@@ -11,6 +11,7 @@ func delete_gate(level):
 	if n < len(level_list):
 		level.get_node("EndPoint/BlockGate").queue_free()
 		rooms_unlocked += 1
+		if rooms_unlocked == len(level_list): level.get_node("LevelTransitioner").show()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
