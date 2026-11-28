@@ -145,7 +145,7 @@ func dissapear():
 func _process(delta: float) -> void:
 	if !found_collisions:
 		var forward_dir = -global_transform.basis.z.normalized()
-		var speed = (forward_dir/3) * spell_speed
+		var speed = (forward_dir) * spell_speed * delta
 		#print("Spell: " + spell_name + " speed " + str(spell_speed) + " at " + str(speed))
 		global_translate(speed)
 	#Collision
