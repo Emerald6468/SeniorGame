@@ -19,15 +19,10 @@ func _ready() -> void:
 	#tween.tween_property(self, "progress", max_distance, max_distance/speed)
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("Fire_Left"):
-		reset_progress()
 	if leader:
 		if leader.progress == 0.0:
 			reset_progress()
 		if leader.progress >= leader_distance && !following:
-			start_moving()
-	else:
-		if Input.is_action_just_pressed("Fire_Left"):
 			start_moving()
 
 func reset_progress():
