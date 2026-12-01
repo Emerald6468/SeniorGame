@@ -2836,7 +2836,7 @@ debug_color = Color(0.7021107, 0, 0, 1)
 [node name="EnemyWalker012" parent="." unique_id=1586207629 instance=ExtResource("64_7a606")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 11.093477, 1.820109, 24.063663)
 
-[node name="EnemyWalker01" parent="EnemyWalker012" index="0" unique_id=275827571]
+[node name="EnemyWalker01" parent="EnemyWalker012" index="0" unique_id=493678689]
 surface_material_override/0 = SubResource("StandardMaterial3D_uv4q0")
 
 [node name="Eye2" type="MeshInstance3D" parent="EnemyWalker012" unique_id=1503389581]
@@ -2846,7 +2846,7 @@ mesh = SubResource("SphereMesh_uv4q0")
 
 [node name="EnemyEye02" parent="EnemyWalker012" unique_id=1144441611 instance=ExtResource("65_c0jc6")]
 
-[node name="Sphere_001" parent="EnemyWalker012/EnemyEye02" index="0" unique_id=2115070807]
+[node name="Sphere_001" parent="EnemyWalker012/EnemyEye02" index="0" unique_id=1939849984]
 surface_material_override/0 = SubResource("ShaderMaterial_sn0t7")
 
 [node name="ropes" type="Node3D" parent="." unique_id=972078859]
@@ -2946,6 +2946,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.424124, 2.77658, 20.59526)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38882065, 3.4199739, 76.235954)
 CurrentZone = NodePath("..")
 Destination = "Hub"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=615998618]
+transform = Transform3D(0.8100575, 0.16016638, 0.564051, 0, 0.96196914, -0.27315813, -0.5863504, 0.2212738, 0.7792503, 28.297363, 10.241074, 54.439384)
 
 [editable path="EnemyWalker012"]
 [editable path="EnemyWalker012/EnemyEye02"]
