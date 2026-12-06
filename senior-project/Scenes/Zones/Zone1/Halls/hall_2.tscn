@@ -115,13 +115,6 @@ collision_mask = 7
 size = Vector3(0.125, 22.82434, 199.24257)
 material = SubResource("StandardMaterial3D_d7mef")
 
-[node name="CSGBox3D42" type="CSGBox3D" parent="Geo" unique_id=1124976573 groups=["Collidable_enviroment"]]
-transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 6.772766, 11.135526, 110.02835)
-use_collision = true
-collision_mask = 7
-size = Vector3(0.125, 22.82434, 11.092434)
-material = SubResource("StandardMaterial3D_d7mef")
-
 [node name="CSGBox3D61" type="CSGBox3D" parent="Geo" unique_id=1065918001 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 75.48564, 11.135526, 156.13516)
 use_collision = true
@@ -130,22 +123,22 @@ size = Vector3(0.125, 22.82434, 29.207314)
 material = SubResource("StandardMaterial3D_d7mef")
 
 [node name="CSGBox3D45" type="CSGBox3D" parent="Geo" unique_id=2080562579 groups=["Collidable_enviroment"]]
-transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 83.124176, 11.135526, 148.11435)
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 83.124176, 11.135526, 152.94438)
 use_collision = true
 collision_mask = 7
-size = Vector3(15.606445, 22.82434, 87.26445)
+size = Vector3(15.606445, 22.82434, 77.60439)
 material = SubResource("StandardMaterial3D_d7mef")
 
 [node name="CSGBox3D62" type="CSGBox3D" parent="Geo/CSGBox3D45" unique_id=1014418226 groups=["Collidable_enviroment"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0996704, 5.2162237, 5.425949)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.099678, 5.2162237, -4.896164)
 operation = 2
 use_collision = true
 collision_mask = 7
-size = Vector3(7.4071045, 15.690689, 78.03169)
+size = Vector3(7.4071045, 15.690689, 89.01585)
 material = SubResource("StandardMaterial3D_d7mef")
 
 [node name="CSGBox3D63" type="CSGBox3D" parent="Geo/CSGBox3D45" unique_id=1878662409 groups=["Collidable_enviroment"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8992157, -0.12160206, 8.225807)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8992157, -0.12160206, 3.3957825)
 operation = 2
 use_collision = true
 collision_mask = 7
@@ -189,17 +182,33 @@ size = Vector3(17.527344, 7.5, 7.5)
 material = SubResource("StandardMaterial3D_jnqoe")
 
 [node name="CSGBox3D50" type="CSGBox3D" parent="Geo" unique_id=1883246546 groups=["Collidable_enviroment"]]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -13.079338, 11.135526, 115.46881)
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, -13.079338, 11.135526, 114.3613)
 use_collision = true
 collision_mask = 7
 size = Vector3(0.125, 22.82434, 40.181427)
 material = SubResource("StandardMaterial3D_d7mef")
 
 [node name="CSGBox3D53" type="CSGBox3D" parent="Geo" unique_id=704025312 groups=["Collidable_enviroment"]]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 48.84058, 11.135522, 104.511795)
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 48.822308, 11.135522, 112.55223)
 use_collision = true
 collision_mask = 7
-size = Vector3(0.125, 22.82434, 84.27528)
+size = Vector3(16.205872, 22.82434, 84.23874)
+material = SubResource("StandardMaterial3D_d7mef")
+
+[node name="CSGBox3D62" type="CSGBox3D" parent="Geo/CSGBox3D53" unique_id=1249714839 groups=["Collidable_enviroment"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9822235, 8.380849, -38.99625)
+operation = 2
+use_collision = true
+collision_mask = 7
+size = Vector3(18.170319, 7.233185, 9.614738)
+material = SubResource("StandardMaterial3D_d7mef")
+
+[node name="CSGBox3D63" type="CSGBox3D" parent="Geo/CSGBox3D53" unique_id=2037341020 groups=["Collidable_enviroment"]]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -5.9274216, -8.559779, -37.662495)
+operation = 2
+use_collision = true
+collision_mask = 7
+size = Vector3(18.964798, 7.233185, 9.614738)
 material = SubResource("StandardMaterial3D_d7mef")
 
 [node name="CSGBox3D54" type="CSGBox3D" parent="Geo" unique_id=182751629 groups=["Collidable_enviroment"]]
@@ -230,6 +239,13 @@ use_collision = true
 collision_mask = 7
 size = Vector3(17.527344, 7.5, 7.5)
 material = SubResource("StandardMaterial3D_jnqoe")
+
+[node name="CSGBox3D62" type="CSGBox3D" parent="Geo/CSGBox3D55" unique_id=836384160 groups=["Collidable_enviroment"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.810089, 3.0483704, 5.4201202)
+use_collision = true
+collision_mask = 7
+size = Vector3(7.7939453, 16.7276, 21.116014)
+material = SubResource("StandardMaterial3D_d7mef")
 
 [node name="CSGBox3D56" type="CSGBox3D" parent="Geo" unique_id=1340993235 groups=["Collidable_enviroment"]]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 41.076454, 11.135522, 191.68991)
@@ -351,9 +367,9 @@ size = Vector3(11.734619, 0.15441895, 4.9399414)
 material = SubResource("StandardMaterial3D_1enhy")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="Geo" unique_id=900182017 groups=["Collidable_enviroment"]]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 80.68556, 15.836629, 102.09763)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 81.795456, 15.836629, 102.09763)
 use_collision = true
-size = Vector3(11.734619, 0.15441895, 4.9399414)
+size = Vector3(13.954407, 0.15441895, 4.9399414)
 material = SubResource("StandardMaterial3D_1enhy")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="Geo" unique_id=1016031223 groups=["Collidable_enviroment"]]
@@ -419,6 +435,33 @@ use_collision = true
 collision_mask = 7
 size = Vector3(8.167236, 3.293457, 4.3897705)
 material = SubResource("StandardMaterial3D_r1d8v")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Geo" unique_id=953551654 groups=["Collidable_enviroment"]]
+transform = Transform3D(0.99655575, 0, -0.08292551, 0, 1, 0, 0.08292551, 0, 0.99655575, 109.62573, 8.145618, 160.59053)
+use_collision = true
+size = Vector3(13.738831, 10.919189, 15.048706)
+material = SubResource("StandardMaterial3D_1enhy")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Geo/CSGBox3D15" unique_id=297958415]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.040901184, 10.534621, 0)
+size = Vector3(17.78688, 10.919189, 15.048706)
+material = SubResource("StandardMaterial3D_1enhy")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Geo/CSGBox3D15" unique_id=39551436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040885925, -3.5353184, 16.7892)
+size = Vector3(7.5114746, 6.0474243, 6.9716187)
+material = SubResource("StandardMaterial3D_1enhy")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Geo/CSGBox3D15/CSGBox3D17" unique_id=727483492]
+transform = Transform3D(1, 0, 0, 0, 0.32447135, -0.94589555, 0, 0.94589555, 0.32447135, 0, 2.3457146, 5.590927)
+operation = 2
+size = Vector3(9.906494, 6.0474243, 6.9716187)
+material = SubResource("StandardMaterial3D_1enhy")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Geo/CSGBox3D15" unique_id=2117231120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040885925, -5.619357, 0.5414734)
+size = Vector3(5.830078, 0.71229553, 26.274872)
+material = SubResource("StandardMaterial3D_1enhy")
 
 [node name="EndPoint" parent="." unique_id=401920304 instance=ExtResource("3_0saif")]
 transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 15.689607, -0.17985058, 238.30234)
