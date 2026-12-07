@@ -11,6 +11,7 @@ radius = 4.046
 [node name="Npc" type="MeshInstance3D" unique_id=689290376]
 mesh = SubResource("CapsuleMesh_qbu83")
 script = ExtResource("1_c6q1k")
+Dialogues = Array[String](["res://Txt/Dialougue.txt"])
 
 [node name="Decal" type="Decal" parent="." unique_id=1908319952]
 transform = Transform3D(1, 0, 0, 0, 0.017429737, -0.99984807, 0, 0.99984807, 0.017429737, 0, 0.594136, 0.62567484)

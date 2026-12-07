@@ -481,9 +481,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Interact"):
 		chatbox.set_to_ready()
 		if near_npc: npc.dialogue()
-		if Global.TextboxOpen:
-			if npc.text_queue.is_empty():get_node("UI/CanvasLayer/Chatbox").hide_textbox();print("empty")
-			#if !closed npc.text_queue.pop_front
 	
 #endregion
 func _input(event: InputEvent) -> void:

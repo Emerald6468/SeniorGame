@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cuhs1lcr3cenp"]
+
+[ext_resource type="Script" uid="uid://bic2rggy231j5" path="res://Scripts/UI Stuff/dialogue_library.gd" id="1_w08kg"]
+
+[node name="DialogueLibrary" type="Node" unique_id=1517136223]
+script = ExtResource("1_w08kg")
