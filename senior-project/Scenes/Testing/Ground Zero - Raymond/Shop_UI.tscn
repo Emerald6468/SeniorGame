@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dj81kjxd23rik"]
 
-[ext_resource type="Script" uid="uid://c0it2tmptb2qb" path="res://Scenes/Testing/Ground Zero - Raymond/shop_script.gd" id="1_li256"]
+[ext_resource type="Script" uid="uid://bu6gt4iipu4vi" path="res://Scripts/ShopStuff/shop_script.gd" id="1_li256"]
 
 [node name="ShopUi" type="Control" unique_id=1691869106]
 layout_mode = 3
