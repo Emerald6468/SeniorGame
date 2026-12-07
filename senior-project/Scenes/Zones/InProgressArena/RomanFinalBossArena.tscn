@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://b4b1i5ocemplj"]
+
+[ext_resource type="PackedScene" uid="uid://q1bcuxedsge5" path="res://Scenes/Prefabs/player.tscn" id="1_wqwng"]
+[ext_resource type="Shader" uid="uid://i4eedc7lexbo" path="res://Assets/Materials/Shaders/toon_water.gdshader" id="2_kh0nf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kh0nf"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_fuqwi"]
+sky_material = SubResource("ProceduralSkyMaterial_kh0nf")
+
+[sub_resource type="Environment" id="Environment_7x6n7"]
+background_mode = 2
+sky = SubResource("Sky_fuqwi")
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+render_priority = 0
+shader = ExtResource("2_kh0nf")
+shader_parameter/WATER_COL = Color(0, 0.47699368, 0.5295551, 1)
+shader_parameter/WATER2_COL = Color(0, 0.44319695, 0.38404652, 1)
+shader_parameter/FOAM_COL = Color(0.8125, 0.9609, 0.9648, 1)
+shader_parameter/distortion_speed = 2.0
+shader_parameter/tile = Vector2(128, 128)
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_amplitude = 0.05
+shader_parameter/wave_frequency = 1.5
+shader_parameter/time_offset = 0.0
+shader_parameter/water_size = Vector2(128, 128)
+shader_parameter/water_transparency = 1.0
+shader_parameter/water_depth_factor = 1.0
+shader_parameter/foam_width = 0.5
+shader_parameter/foam_edge_softness = 0.05
+shader_parameter/foam_smoothness = 0.03
+shader_parameter/foam_distortion_speed = 0.05
+shader_parameter/foam_distortion_amount = 0.01
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+material = SubResource("ShaderMaterial_g4v7s")
+size = Vector2(128, 128)
+subdivide_width = 32
+subdivide_depth = 32
+
+[node name="RomanFinalBossArena" type="Node3D" unique_id=1080269588]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2017217207]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1049467809]
+environment = SubResource("Environment_7x6n7")
+
+[node name="Player" parent="." unique_id=469422006 instance=ExtResource("1_wqwng")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.5671425, 0.9761605, 0.019151688)
+left_spell_type = 3
+right_spell_type = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=450806444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42216992, 0)
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="floor" type="CSGBox3D" parent="." unique_id=1440523385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5968822, -0.19567871)
+use_collision = true
+size = Vector3(130, 0.088, 130)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=695001068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37.48708, 0)
+use_collision = true
+radius = 60.0
+height = 79.46228
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCylinder3D" unique_id=1743926218]
+transform = Transform3D(0.929904, 0, 0.3678023, 0, 1, 0, -0.3678023, 0, 0.929904, -19.90499, -7.4727097, -50.752304)
+operation = 2
+size = Vector3(6.5214233, 7.583374, 5.4158783)
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="CSGCylinder3D" unique_id=1141237583]
+operation = 2
+use_collision = true
+radius = 57.43701
+height = 79.46228
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="." unique_id=1413872167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0555391, 0)
+use_collision = true
+radius = 21.925293
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="." unique_id=1548413714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3045683, 0)
+use_collision = true
+radius = 59.21045
+height = 4.720215
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCylinder3D3" unique_id=307213990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0055007935, -2.317502, -0.061689377)
+operation = 2
+use_collision = true
+radius = 46.104004
+height = 11.463379
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="." unique_id=1598564683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.864971, 0)
+use_collision = true
+radius = 59.21045
+height = 4.720215
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCylinder3D4" unique_id=1221627000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0055007935, -2.317502, -0.061689377)
+operation = 2
+use_collision = true
+radius = 46.104004
+height = 11.463379
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="." unique_id=634335254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 42.631268, 0)
+use_collision = true
+radius = 59.21045
+height = 4.720215
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCylinder3D5" unique_id=1006476168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0055007935, -2.317502, -0.061689377)
+operation = 2
+use_collision = true
+radius = 46.104004
+height = 11.463379
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="." unique_id=635896332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 58.994205, 0)
+use_collision = true
+radius = 59.21045
+height = 4.720215
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGCylinder3D6" unique_id=1865438433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0055007935, -2.317501, -0.061689377)
+operation = 2
+use_collision = true
+radius = 46.104004
+height = 11.463379
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=416784676]
+transform = Transform3D(0.929904, 0, 0.3678023, 0, 1, 0, -0.3678023, 0, 0.929904, -0.36413574, 25.661804, -1.2044296)
+size = Vector3(3.8898926, 1.0791016, 97.03612)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2085967020]
+transform = Transform3D(0.39056316, 0, 0.9205762, 0, 1, 0, -0.9205762, 0, 0.39056316, -0.36413574, 44.513138, -1.2044296)
+size = Vector3(3.8898926, 1.0791016, 97.03612)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1103603093]
+transform = Transform3D(-0.91200686, 0, 0.41017509, 0, 1, 0, -0.41017509, 0, -0.91200686, -0.36413574, 60.821487, -1.2044296)
+size = Vector3(3.8898926, 1.0791016, 97.03612)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=2090402974]
+transform = Transform3D(0.995847, -0.091041915, 0, 0.091041915, 0.995847, 0, 0, 0, 1, 30.77213, 1.1634604, -0.40448713)
+use_collision = true
+size = Vector3(32.060944, 0.34191895, 4.7783203)
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="." unique_id=582123546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.526718, 8.337405, 26.526663)
+use_collision = true
+radius = 4.0507813
+height = 20.785889
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="." unique_id=115886787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.044298, 4.30231, 17.89476)
+use_collision = true
+radius = 4.0507813
+height = 12.715698
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="." unique_id=269727045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5284, 11.272555, -23.77958)
+use_collision = true
+radius = 4.0507813
+height = 26.656189
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="." unique_id=261532120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37.620777, 0)
+use_collision = true
+radius = 83.811035
+height = 79.729675
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="CSGCylinder3D10" unique_id=953229740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.74971, 0)
+operation = 2
+use_collision = true
+radius = 78.97266
+height = 85.229095
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="." unique_id=1633372540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.859962, 0)
+use_collision = true
+radius = 83.811035
+height = 4.646942
+
+[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="CSGCylinder3D11" unique_id=784462572]
+operation = 2
+use_collision = true
+radius = 59.621094
+height = 4.646942
+
+[node name="CSGCylinder3D12" type="CSGCylinder3D" parent="." unique_id=1487543658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.538427, 7.1561003, -23.327965)
+use_collision = true
+radius = 4.0507813
+height = 18.423279
+
+[node name="CSGCylinder3D13" type="CSGCylinder3D" parent="." unique_id=1518443474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.538427, 46.96686, -23.327965)
+use_collision = true
+radius = 4.0507813
+height = 18.423279
+
+[node name="CSGCylinder3D14" type="CSGCylinder3D" parent="." unique_id=596522244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.538427, 26.758938, -23.327965)
+use_collision = true
+radius = 0.28955078
+height = 23.138885
+
+[node name="CSGCylinder3D15" type="CSGCylinder3D" parent="." unique_id=1915686673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.044298, 33.52321, 17.89476)
+use_collision = true
+radius = 4.0507813
+height = 20.151093
+
+[node name="CSGCylinder3D16" type="CSGCylinder3D" parent="." unique_id=531267419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.044298, 16.865805, 17.89476)
+use_collision = true
+radius = 0.27294922
+height = 14.898857
+
+[node name="CSGCylinder3D17" type="CSGCylinder3D" parent="." unique_id=242672438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.044298, 56.392975, 17.89476)
+use_collision = true
+radius = 0.27294922
+height = 29.604702
+
+[node name="CSGCylinder3D18" type="CSGCylinder3D" parent="." unique_id=662234342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.044298, 71.77832, 17.89476)
+use_collision = true
+radius = 4.0507813
+height = 10.689804
