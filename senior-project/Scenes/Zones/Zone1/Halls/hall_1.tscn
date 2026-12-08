@@ -76,7 +76,23 @@ albedo_texture = ExtResource("1_0guxe")
 uv1_scale = Vector3(0.1, 0.1, 0.1)
 uv1_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8c7vf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3g58e"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0.92947316, 1, 0.54)
+albedo_texture = ExtResource("1_0guxe")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fmbic"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0.92947316, 1, 0.54)
+albedo_texture = ExtResource("1_0guxe")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4gs1"]
 transparency = 1
 shading_mode = 0
 albedo_color = Color(0, 0.92947316, 1, 0.54)
@@ -85,6 +101,14 @@ uv1_scale = Vector3(0.1, 0.1, 0.1)
 uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8xkb6"]
+albedo_texture = ExtResource("1_0guxe")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asmlf"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0.92947316, 1, 0.54)
 albedo_texture = ExtResource("1_0guxe")
 uv1_scale = Vector3(0.1, 0.1, 0.1)
 uv1_triplanar = true
@@ -106,7 +130,7 @@ albedo_texture = ExtResource("7_8xkb6")
 metallic_specular = 0.0
 texture_filter = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fmbic"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0nmk"]
 resource_local_to_scene = true
 resource_name = "openPBR_shader1"
 cull_mode = 2
@@ -115,7 +139,7 @@ albedo_texture = ExtResource("10_a5gp8")
 metallic_specular = 0.0
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4gs1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3wvh"]
 resource_local_to_scene = true
 resource_name = "openPBR_shader1"
 cull_mode = 2
@@ -534,7 +558,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 58.5
 use_collision = true
 collision_mask = 7
 size = Vector3(0.125, 22.985474, 59.997314)
-material = SubResource("StandardMaterial3D_8c7vf")
+material = SubResource("StandardMaterial3D_xhtoe")
 
 [node name="CSGBox3D46" type="CSGBox3D" parent="Geo" unique_id=530312755 groups=["Collidable_enviroment"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 101.10403, 11.29124, -127.70219)
@@ -548,14 +572,14 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 126.
 use_collision = true
 collision_mask = 7
 size = Vector3(0.125, 22.985474, 25.375916)
-material = SubResource("StandardMaterial3D_xhtoe")
+material = SubResource("StandardMaterial3D_3g58e")
 
 [node name="CSGBox3D58" type="CSGBox3D" parent="Geo" unique_id=871140820 groups=["Collidable_enviroment"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 126.0137, 11.29124, -192.1267)
 use_collision = true
 collision_mask = 7
 size = Vector3(0.125, 22.985474, 25.375916)
-material = SubResource("StandardMaterial3D_xhtoe")
+material = SubResource("StandardMaterial3D_fmbic")
 
 [node name="CSGBox3D14" type="CSGBox3D" parent="Geo" unique_id=467320877 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.875, 11.255961, -39.956543)
@@ -569,7 +593,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.71
 use_collision = true
 collision_mask = 7
 size = Vector3(0.125, 22.896484, 40.171753)
-material = SubResource("StandardMaterial3D_xhtoe")
+material = SubResource("StandardMaterial3D_n4gs1")
 
 [node name="CSGBox3D17" type="CSGBox3D" parent="Geo/CSGBox3D16" unique_id=1044879799 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.252563, -7.4063654, 3.426628)
@@ -591,7 +615,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.71
 use_collision = true
 collision_mask = 7
 size = Vector3(0.125, 22.681519, 40.171753)
-material = SubResource("StandardMaterial3D_xhtoe")
+material = SubResource("StandardMaterial3D_asmlf")
 
 [node name="CSGBox3D41" type="CSGBox3D" parent="Geo" unique_id=2095214050 groups=["Collidable_enviroment"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 138.39929, 11.210677, -111.87629)
@@ -1256,22 +1280,22 @@ surface_material_override/1 = SubResource("StandardMaterial3D_mvblb")
 surface_material_override/3 = SubResource("StandardMaterial3D_qkp64")
 
 [node name="BayWindow_s" parent="buildings/rowhouse13" index="15" unique_id=280203261]
-surface_material_override/0 = SubResource("StandardMaterial3D_fmbic")
+surface_material_override/0 = SubResource("StandardMaterial3D_w0nmk")
 
 [node name="BayWindow1" parent="buildings/rowhouse13" index="16" unique_id=272502804]
-surface_material_override/0 = SubResource("StandardMaterial3D_n4gs1")
+surface_material_override/0 = SubResource("StandardMaterial3D_s3wvh")
 
 [node name="BayWindow2" parent="buildings/rowhouse13" index="17" unique_id=871362515]
-surface_material_override/0 = SubResource("StandardMaterial3D_n4gs1")
+surface_material_override/0 = SubResource("StandardMaterial3D_s3wvh")
 
 [node name="BayWindow3" parent="buildings/rowhouse13" index="18" unique_id=1468110056]
-surface_material_override/0 = SubResource("StandardMaterial3D_n4gs1")
+surface_material_override/0 = SubResource("StandardMaterial3D_s3wvh")
 
 [node name="BayWindow4" parent="buildings/rowhouse13" index="19" unique_id=128895483]
-surface_material_override/0 = SubResource("StandardMaterial3D_n4gs1")
+surface_material_override/0 = SubResource("StandardMaterial3D_s3wvh")
 
 [node name="BayWindow5" parent="buildings/rowhouse13" index="20" unique_id=1218746371]
-surface_material_override/0 = SubResource("StandardMaterial3D_n4gs1")
+surface_material_override/0 = SubResource("StandardMaterial3D_s3wvh")
 
 [node name="rowhouse16" parent="buildings" unique_id=888859191 instance=ExtResource("5_xumb4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.999992, 0, -88.5)
