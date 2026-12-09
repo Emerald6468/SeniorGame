@@ -479,8 +479,8 @@ func _physics_process(delta: float) -> void:
 	var chatbox = get_node("UI/CanvasLayer/Chatbox")
 	check_npc()
 	if Input.is_action_just_pressed("Interact"):
-		chatbox.set_to_ready()
-		if near_npc: npc.dialogue()
+		print("----")
+		if near_npc: npc.dialogue(delta)
 	
 #endregion
 func _input(event: InputEvent) -> void:

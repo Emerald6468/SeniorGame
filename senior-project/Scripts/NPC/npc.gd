@@ -22,8 +22,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if talking_zone.has_overlapping_bodies(): player.npc = self
 
-func dialogue():
-	if !scene_started: 
+func dialogue(delta):
+	if !scene_started: #Only runs when scene starts
 		if !Dialogues.is_empty(): chatbox.set_dialogue(Dialogues[current_dialogue])
 		scene_started = true
-	if !chatbox.dialogue(): chatbox.hide_textbox()
+	if !chatbox.dialogue(delta): chatbox.hide_textbox()
