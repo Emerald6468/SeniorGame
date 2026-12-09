@@ -252,6 +252,7 @@ color = Color(0.24477637, 0.2447764, 0.24477637, 1)
 script = ExtResource("9_nqsl3")
 
 [node name="Chatbox" parent="CanvasLayer" unique_id=214968853 instance=ExtResource("10_nqsl3")]
+unique_name_in_owner = true
 
 [node name="RightHand" type="AnimationPlayer" parent="." unique_id=1741079159]
 libraries/ = SubResource("AnimationLibrary_b83rk")
