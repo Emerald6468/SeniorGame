@@ -100,10 +100,8 @@ func get_text_array(res):
 	return all_text_array
 
 func dialogue(delta):
-	print("one run")
 	match state:
 		READY:
-			print("start")
 			dialogue_box.show()
 			#runs if there is another line to go
 			if !text_queue.is_empty() and text_queue[0] != "": 
@@ -122,11 +120,9 @@ func dialogue(delta):
 				finished = true
 				return false 
 		READING:
-			print("going")
 			skip_to_end()
 			return true
 		FINISHED:
-			print("end")
 			state = READY
 			return dialogue(delta)
 	
