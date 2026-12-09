@@ -1,6 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
+#region Speed Vars
 #Base Speed
 const SPEED = 8.0
 const JUMP_VELOCITY = 6.0
@@ -14,8 +15,9 @@ var og_max = max_speed
 var accel = 0.04
 var deccel = .25
 var cur_jump
+#endregion
 
-
+#region Coyote/RoadRunner
 #Coyote time
 var was_on_ground = false
 var coyote_time_available = false
@@ -26,7 +28,9 @@ var c_start = false
 var r_available = false
 @export var r_time = .1
 var deccel_pause = false
+#endregion
 
+#region Slides and Collisions
 #Crouch/Slide
 @export var slide_curve:Curve
 var slide_deccel = .03
@@ -38,13 +42,6 @@ var set_speed:float
 var curve_x = 0.0
 var max_slide_speed:float
 var slide_jump = 1.5
-
-#Camera heights
-var head_level:float
-var crouch_level:float
-var slide_level:float
-var crouch_diff = .25
-var slide_diff = .70
 
 #Collisions
 @onready var normal_collision: CollisionShape3D = $NormalCollision
@@ -62,7 +59,9 @@ var block_walls = false
 #wall_run
 var on_wall = false
 @export var wall_run_mod = .6
+#endregion
 
+#region Camera Vars
 #Camera
 var mouse_sensitivity = 0.4
 @onready var head: Node3D = $Head
@@ -81,39 +80,26 @@ var BOB_FREQ: float = 3
 var BOB_AMP: float = 0.03
 var t_bob:float = 0.0
 
+#Camera heights
+var head_level:float
+var crouch_level:float
+var slide_level:float
+var crouch_diff = .25
+var slide_diff = .70
+#endregion
+
+#region NPC Systems
 #NPC systems
 var near_npc = false
 var npc
 @onready var npc_checker: Area3D = $NPCChecker
+#endregion
 
+#region Combat
 @onready var combat: Node = $Combat
-
 #Health
 var damaged = false
 var hurt_time = 3.0
-
-#Audio
-@onready var running: AudioStreamPlayer = $Running
-@onready var jump: AudioStreamPlayer = $Jump
-@onready var jump_land: AudioStreamPlayer = $JumpLand
-@onready var slide: AudioStreamPlayer = $Slide
-@onready var slide_start_audio: AudioStreamPlayer = $SlideStart
-
-
-
-
-func _ready() -> void:
-	camera.fov = camera_fov
-	set_collision()
-	
-	cur_speed = SPEED
-	
-	max_slide_speed = max_speed + 5.0
-	head_level = $Head.position.y
-	crouch_level = head_level - crouch_diff
-	slide_level = head_level - slide_diff
-
-
 func got_hurt():
 	if !damaged:
 		damaged = true
@@ -121,6 +107,16 @@ func got_hurt():
 		damaged = false
 	else:
 		Global.GameOver = true
+#endregion
+
+#region Audio
+#Audio
+@onready var running: AudioStreamPlayer = $Running
+@onready var jump: AudioStreamPlayer = $Jump
+@onready var jump_land: AudioStreamPlayer = $JumpLand
+@onready var slide: AudioStreamPlayer = $Slide
+@onready var slide_start_audio: AudioStreamPlayer = $SlideStart
+#endregion
 
 #region Camera Sauce
 
@@ -207,22 +203,7 @@ func slide_lerp():
 	
 #endregion
 
-
-
-
-func _physics_process(delta: float) -> void:
-	#print(str(Input.is_action_pressed("Slide")))
-	if Input.is_action_just_pressed("DevScene1"):get_tree().change_scene_to_file("res://Scenes/Zones/Zone1/Arenas/arena_3.tscn")
-	if Input.is_action_just_pressed("DevScene2"):get_tree().change_scene_to_file("res://Scenes/Zones/Zone1/Halls/hall_1.tscn")
-
-	#QUIT GAME COMMAND/CTRL X
-	if Input.is_action_just_pressed("DevQuit"):get_tree().quit()
-	#RESTART SCENE
-	if Input.is_action_just_pressed("Restart"):get_tree().reload_current_scene();Global.reset_all()
-	#controlls mouse
-	if !Global.InsideMenu: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	camera.make_current()
-#region Gravity and Jumping
+func gravity(delta):
 	# Add the gravity.
 	if not is_on_floor():
 		#increase fall with shift
@@ -233,7 +214,8 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta * mod * wall_mod
 		#allow roadrunner time
 		r_available = true
-	
+
+func jump_manager():
 	# Handle jump.
 	if is_on_floor(): 
 		if !was_on_ground: jump_land.play()
@@ -246,8 +228,39 @@ func _physics_process(delta: float) -> void:
 		coyote_time()
 		was_on_ground = false
 	else: was_on_ground = false
+	if get_slide_collision_count() > 0: 
+		last_collision = get_last_slide_collision().get_collider()
+
+func dev_commands():
+	if Input.is_action_just_pressed("DevScene1"):get_tree().change_scene_to_file("res://Scenes/Zones/Zone1/Arenas/arena_3.tscn")
+	if Input.is_action_just_pressed("DevScene2"):get_tree().change_scene_to_file("res://Scenes/Zones/Zone1/Halls/hall_1.tscn")
+
+	#QUIT GAME COMMAND/CTRL X
+	if Input.is_action_just_pressed("DevQuit"):get_tree().quit()
+	#RESTART SCENE
+	if Input.is_action_just_pressed("Restart"):get_tree().reload_current_scene();Global.reset_all()
+	
+func _ready() -> void:
+	camera.fov = camera_fov
+	set_collision()
+	
+	cur_speed = SPEED
+	
+	max_slide_speed = max_speed + 5.0
+	head_level = $Head.position.y
+	crouch_level = head_level - crouch_diff
+	slide_level = head_level - slide_diff
+
+func _physics_process(delta: float) -> void:
+	#print(str(Input.is_action_pressed("Slide")))
+	dev_commands()
+	#controlls mouse
+	if !Global.InsideMenu: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	camera.make_current()
+#region Gravity and Jumping
+	gravity(delta)
+	jump_manager()
 	#JUMPS
-	if get_slide_collision_count() > 0: last_collision = get_last_slide_collision().get_collider()
 	#Normal Jump
 	if Input.is_action_just_pressed("Jump") and (is_on_floor() or coyote_time_available):
 		coyote_time_available = false
@@ -364,12 +377,12 @@ func _physics_process(delta: float) -> void:
 	velocity += knockback_velocity
 
 #region NPC interactions
-	var chatbox = get_node("UI/CanvasLayer/Chatbox")
 	check_npc()
 	if Input.is_action_just_pressed("Interact"):
 		if near_npc: npc.dialogue(delta)
 	
 #endregion
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		rotation_degrees.y -= event.relative.x * mouse_sensitivity
