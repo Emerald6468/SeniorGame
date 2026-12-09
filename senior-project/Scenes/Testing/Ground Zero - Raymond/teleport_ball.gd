@@ -1,22 +1,23 @@
 extends Area2D
 
-@export var score = 0
+@export var points = 0
+
+var ball
 
 
-@onready var score_label = $"../Score"
+@onready var score_label = $"../../Score"
+@onready var timer = $"../../TeleportTimer"
 
 
 
 
 func _ready() -> void:
-	score_label.text = "Score: " + str(score)
-	
+	score_label.text = "Score: " + str(Global.Score)
 
 
 func _on_body_entered(body: Node2D) -> void:
-	score += 1
-	score_label.text = "Score: " + str(score)
-	body.call_deferred("_set_teleport")
-	
-	
-	
+	if body.name == "Ball":
+		Global.CurrentBall = body
+		Global.Score += points
+		score_label.text = "Score: " + str(Global.Score)
+		timer.start()

@@ -4,8 +4,14 @@ extends Node
 var InsideMenu = false
 var GameOver = false
 var TextboxOpen = false
+
 #resets all global variables
 func reset_all():
 	InsideMenu = false
 	GameOver = false
 	TextboxOpen = false
+
+
+# vars used in the plinko minigame
+var Score = 0
+var CurrentBall = null
