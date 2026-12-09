@@ -3,6 +3,7 @@ extends Area3D
 const SPELL_RAY = preload("uid://8tqosv5tarkr")
 var explosion_time = 1
 @onready var boom: AudioStreamPlayer = $Boom
+@onready var explosion_spell: AudioStreamPlayer = $ExplosionSpell
 var found_collisions = false
 var current_knockbacks = 0
 var ready_togo = false
@@ -10,7 +11,7 @@ var ready_togo = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("test")
-	boom.play()
+	explosion_spell.play()
 	await get_tree().create_timer(explosion_time).timeout
 	ready_togo = true
 	print("ready")

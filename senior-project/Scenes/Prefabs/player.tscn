@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://q1bcuxedsge5"]
 
 [ext_resource type="Script" uid="uid://jonrbbhp01q5" path="res://Scripts/player.gd" id="1_sm2rp"]
+[ext_resource type="Script" uid="uid://etlijeeg1lie" path="res://Scripts/Player/Combat.gd" id="2_68wta"]
 [ext_resource type="PackedScene" uid="uid://deqlkyw53gem7" path="res://Scripts/Shaders/border_shader.tscn" id="2_k7ict"]
 [ext_resource type="AudioStream" uid="uid://tp4khmc0ak8x" path="res://Assets/Audio/Old SFX/Running.wav" id="2_pv3ct"]
 [ext_resource type="AudioStream" uid="uid://bhhg8qfhgqspk" path="res://Assets/Audio/Old SFX/JumpLand.wav" id="3_cb7df"]
@@ -36,8 +37,14 @@ collision_mask = 9
 floor_snap_length = 0.2
 script = ExtResource("1_sm2rp")
 slide_curve = SubResource("Curve_fdt7q")
+
+[node name="Combat" type="Node" parent="." unique_id=1829310361]
+script = ExtResource("2_68wta")
+UI_path = NodePath("../UI")
 max_mana = 200.0
 mana_gain_mod = 2.0
+left_spell_type = 2
+right_spell_type = 3
 
 [node name="NormalCollision" type="CollisionShape3D" parent="." unique_id=1083743219]
 shape = SubResource("CapsuleShape3D_bhunq")
@@ -61,12 +68,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 near = 0.01
 
 [node name="Right_Spell_Spawn" type="Marker3D" parent="Head/Camera3D" unique_id=1385046776]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3901411, -0.115736246, -0.505494)
 
 [node name="Left_Spell_Spawn" type="Marker3D" parent="Head/Camera3D" unique_id=1093797762]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41726235, -0.115736246, -0.505494)
 
 [node name="AimAssist" type="RayCast3D" parent="Head/Camera3D" unique_id=1625247997]
+unique_name_in_owner = true
 target_position = Vector3(0, 0, -20)
 collision_mask = 9
 
@@ -108,6 +118,7 @@ volume_db = 5.0
 stream = ExtResource("6_ak25i")
 
 [node name="Wrong" type="AudioStreamPlayer" parent="." unique_id=824858420]
+unique_name_in_owner = true
 stream = ExtResource("7_fdt7q")
 volume_db = -5.0
 

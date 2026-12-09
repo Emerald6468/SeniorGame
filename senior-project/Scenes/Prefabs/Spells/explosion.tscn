@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yrdns1nhiu2q" path="res://Scripts/Spells/explosion.gd" id="1_4xphp"]
 [ext_resource type="AudioStream" uid="uid://dmkmsk52bb1dj" path="res://Assets/Audio/Old SFX/Boom.wav" id="2_q3vcj"]
+[ext_resource type="AudioStream" uid="uid://w0tqq0ypow6m" path="res://Assets/Audio/SFX/ExplosionSpell.wav" id="3_yf44b"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_sn0t7"]
 
@@ -18,3 +19,6 @@ debug_color = Color(0.9863978, 0, 0.32880265, 0.41960785)
 [node name="Boom" type="AudioStreamPlayer" parent="." unique_id=440728105]
 stream = ExtResource("2_q3vcj")
 volume_db = -15.0
+
+[node name="ExplosionSpell" type="AudioStreamPlayer" parent="." unique_id=1049453117]
+stream = ExtResource("3_yf44b")
