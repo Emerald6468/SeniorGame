@@ -23,6 +23,7 @@ func _ready() -> void:
 	hide_textbox()
 	state = READY
 	
+#region Simple Functions
 
 func set_color(color: Color):
 	print(str(color))
@@ -31,26 +32,20 @@ func set_color(color: Color):
 func set_to_ready():
 	if state == FINISHED: state = READY
 
-
 func name_character(name):
 	name_label.text = name
 
 func hide_textbox():
-	print("hide")
 	dialogue_label.text = ""
 	dialogue_box.hide()
-	on_switch = false
-	Global.TextboxOpen = false
 
 func show_textbox():
 	dialogue_box.show()
-	Global.TextboxOpen = true
-	on_switch = true
 	
+#endregion
 	
 func add_text(text):
 	if(state == READY):
-		#texture = character
 		var tween = get_tree().create_tween()
 		state = READING
 		time = len(text) * CHAR_READ_RATE

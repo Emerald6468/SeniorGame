@@ -24,6 +24,6 @@ func _process(delta: float) -> void:
 
 func dialogue():
 	if !scene_started: 
-		if !Dialogues.is_empty(): chatbox.dialogue_library.set_dialogue(Dialogues[current_dialogue])
+		if !Dialogues.is_empty(): chatbox.set_dialogue(Dialogues[current_dialogue])
 		scene_started = true
-	if !chatbox.dialogue_library.dialogue(): chatbox.hide_textbox()
+	if !chatbox.dialogue(): chatbox.hide_textbox()
