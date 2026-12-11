@@ -253,8 +253,6 @@ environment = SubResource("Environment_r1d8v")
 
 [node name="Player" parent="." unique_id=469422006 instance=ExtResource("1_5a80o")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.15394306, 1, 17.332352)
-left_spell_type = 3
-right_spell_type = 2
 
 [node name="Geo" type="Node3D" parent="." unique_id=1601840120]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 11.087933, 0, 34.41295)

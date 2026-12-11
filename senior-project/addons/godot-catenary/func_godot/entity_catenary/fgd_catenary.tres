@@ -1,12 +1,10 @@
 [gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://bf86f4xejed86"]
 
 [ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_7ksci"]
-[ext_resource type="PackedScene" uid="uid://buso0jb5wvl2j" path="res://addons/godot-catenary/func_godot/entity_catenary/entity_catenary.tscn" id="2_6g83m"]
 [ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_i84vb"]
 
 [resource]
 script = ExtResource("3_i84vb")
-scene_file = ExtResource("2_6g83m")
 classname = "Catenary"
 description = "Godot4 Catenary
 

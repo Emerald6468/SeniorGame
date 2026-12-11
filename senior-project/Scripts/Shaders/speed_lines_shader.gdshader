@@ -32,13 +32,13 @@ vec2 polar_coordinates(vec2 uv, vec2 center, float zoom, float repeat)
 
 
 vec2 rotate_uv(vec2 uv, vec2 pivot, float rotation) {
-    float cosa = cos(rotation);
-    float sina = sin(rotation);
-    uv -= pivot;
-    return vec2(
-        cosa * uv.x - sina * uv.y,
-        cosa * uv.y + sina * uv.x 
-    ) + pivot;
+	float cosa = cos(rotation);
+	float sina = sin(rotation);
+	uv -= pivot;
+	return vec2(
+		cosa * uv.x - sina * uv.y,
+		cosa * uv.y + sina * uv.x 
+	) + pivot;
 }
 
 

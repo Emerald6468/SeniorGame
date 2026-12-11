@@ -195,17 +195,17 @@ size = Vector3(2.25, 0.125, 3.375)
 [node name="Leaf1" parent="." unique_id=1439000236 instance=ExtResource("1_jka0a")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Leaf1/Armature_001" parent_id_path=PackedInt32Array(1439000236, 179238747) index="0" unique_id=1155621053]
+[node name="Skeleton3D" parent="Leaf1/Armature_001" parent_id_path=PackedInt32Array(1439000236, 1599321382) index="0" unique_id=32154858]
 bones/1/rotation = Quaternion(-0.00096364855, 0, 0, 0.9999996)
 bones/2/rotation = Quaternion(-0.015176407, 0, 0, 0.99988484)
 bones/3/rotation = Quaternion(-0.014864327, 0, 0, 0.99988955)
 bones/4/rotation = Quaternion(-0.038834617, 0, 0, 0.99924564)
 bones/5/rotation = Quaternion(-0.016572326, 0, 0, 0.9998627)
 
-[node name="Leaf1_nostem" parent="Leaf1/Armature_001/Skeleton3D" index="0" unique_id=1697516300]
+[node name="Leaf1_nostem" parent="Leaf1/Armature_001/Skeleton3D" index="0" unique_id=1302404775]
 material_override = SubResource("StandardMaterial3D_jtapm")
 
-[node name="AnimationPlayer" parent="Leaf1" index="1" unique_id=1196573846]
+[node name="AnimationPlayer" parent="Leaf1" index="1" unique_id=271735444]
 libraries/ = SubResource("AnimationLibrary_1dkoc")
 
 [node name="AnimationTree" type="AnimationTree" parent="Leaf1/AnimationPlayer" index="0" unique_id=1146936901]

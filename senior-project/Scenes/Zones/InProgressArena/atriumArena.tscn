@@ -48,5 +48,3 @@ environment = SubResource("Environment_ydjxh")
 
 [node name="Player" parent="." unique_id=469422006 instance=ExtResource("2_cbys3")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.300468, 1, 0.9894562)
-left_spell_type = 3
-right_spell_type = 2

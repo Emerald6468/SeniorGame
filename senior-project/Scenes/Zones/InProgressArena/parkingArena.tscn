@@ -47,8 +47,6 @@ environment = SubResource("Environment_td3l8")
 
 [node name="Player" parent="." unique_id=469422006 instance=ExtResource("1_mq6no")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.50005, 1, 3.8966904)
-left_spell_type = 3
-right_spell_type = 2
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=686568860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.058708, -31.899391, -30.911335)

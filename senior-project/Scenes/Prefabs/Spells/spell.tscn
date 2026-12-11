@@ -58,6 +58,10 @@ _data = {
 &"explode": SubResource("Animation_qg5o6")
 }
 
+[sub_resource type="Gradient" id="Gradient_xel26"]
+offsets = PackedFloat32Array(0, 0.58677685, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.4752066, 0.4752066, 0.4752066, 1, 0, 0, 0, 1)
+
 [node name="Spell" type="RigidBody3D" unique_id=92920020]
 collision_layer = 4
 collision_mask = 13
@@ -111,3 +115,9 @@ volume_db = -2.0
 [node name="Pop" type="AudioStreamPlayer" parent="." unique_id=817148342]
 stream = ExtResource("13_1j60a")
 volume_db = -10.0
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=2021603276]
+custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
+color = Color(0.3254902, 1, 1, 1)
+color_gradient = SubResource("Gradient_xel26")
+material_mode = 1
