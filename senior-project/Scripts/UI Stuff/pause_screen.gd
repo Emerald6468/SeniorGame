@@ -14,6 +14,7 @@ func _ready() -> void:
 	visible = false
 	get_tree().paused = false
 
+@warning_ignore("unused_parameter")
 func _input(event: InputEvent) -> void:
 	# Checks if the player pressed the pause key.
 	

@@ -78,6 +78,10 @@ var explodes:bool = false
 var burns:bool = false
 var freezes:bool = false
 var creates_circles: bool = false
+var size_modifier: float = 1.0
+
+#item tags
+#var bignslow:bool = false
 
 func setspell(spell:String):
 	all_speeds = [green_orb_speed,red_orb_speed,fireball_speed,icedart_speed]
@@ -106,18 +110,26 @@ func setspell(spell:String):
 	spell_damage = all_damage[spell_num]
 	spell_cost = all_costs[spell_num]
 	spell_pop = all_pops[spell_num]
+	
+	#item modifiers
+	if ItemManager.bignslow: 
+		print("test")
+		size_modifier = ItemManager.size_modifier
+		spell_speed = 5
 
 func get_cooldown():
 	return cast_time
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	pop.stream = ResourceLoader.load(spell_pop)
 	cast.play()
 	facing = global_rotation
 	apply_central_impulse(facing)
 	mesh.set_mesh(spell_mesh)
 	mesh.set_surface_override_material(0,spell_material)
+	mesh.scale.x *= size_modifier; mesh.scale.y *= size_modifier; mesh.scale.z *= size_modifier
 	#if spell_name == "IceDart": 
 	mesh.rotate_x(deg_to_rad(-90))
 
@@ -128,6 +140,7 @@ func dissapear():
 			var explosion = EXPLOSION.instantiate()
 			add_sibling(explosion)
 			explosion.global_position = global_position
+			explosion.scale.x *= size_modifier; explosion.scale.y *= size_modifier; explosion.scale.z *= size_modifier
 		if !aplayer.is_playing(): 
 			pop.play()
 			aplayer.play("explode")

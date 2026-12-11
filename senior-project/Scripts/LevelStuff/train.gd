@@ -18,6 +18,7 @@ func _ready() -> void:
 	#var tween = create_tween()
 	#tween.tween_property(self, "progress", max_distance, max_distance/speed)
 
+@warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
 	if leader:
 		if leader.progress == 0.0:

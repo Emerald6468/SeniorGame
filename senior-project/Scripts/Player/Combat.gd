@@ -109,6 +109,7 @@ func cant_cast():
 		wrong.play()
 #endregion
 
+@warning_ignore("unused_parameter")
 func combat(delta):
 	#region Combat
 	#Combat

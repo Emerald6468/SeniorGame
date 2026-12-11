@@ -93,8 +93,8 @@ func add_to_queue(text):
 
 func get_text_array(res):
 	var text_res = res
-	var file = FileAccess.open(text_res,FileAccess.READ)
-	var text = file.get_as_text()
+	var tfile = FileAccess.open(text_res,FileAccess.READ)
+	var text = tfile.get_as_text()
 	#seperates lines of dialougue
 	var all_text_array = text.split("\n")
 	return all_text_array

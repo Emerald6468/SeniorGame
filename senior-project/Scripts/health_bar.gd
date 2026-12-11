@@ -1,4 +1,5 @@
 
+@warning_ignore("standalone_expression")
 """
 Docs:
 	- Parent character must have 'health' & 'max_health' properties

@@ -112,6 +112,7 @@ func spawn_levels():
 var picks_done 
 var spawn_done 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if birdeye: $Camera3D.make_current()
 	if Input.is_action_just_pressed("DevQuit"):get_tree().quit()

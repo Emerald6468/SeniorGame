@@ -5,16 +5,25 @@ var file_path = "user://savezone.save"
 
 #Save Data
 var time_played = 0
+var wand_array: Array = ["Firball","IceDart"]
+var starting_wands: Array = ["Firball","IceDart"] #TEMP
+var item_array: Array[String]
 
-func _ready() -> void:
-	load_game()
-
-func set_file(num):
-	current_file = num
-	match current_file:
-		1: file_path = "user://save1.save"
-		2: file_path = "user://save2.save"
-		3: file_path = "user://save3.save"
+func new_save():
+	var empty_array: Array
+	var save_dict = {
+		"TimePlayed" : 0,
+		"wands" : starting_wands,
+		"unlocked items" : empty_array,
+	}
+	return save_dict
+func save():
+	var save_dict = {
+		"TimePlayed" : time_played,
+		"wands" : wand_array,
+		"unlocked items" : item_array
+	}
+	return save_dict
 
 func alter_save(slot,item,change):
 	set_file(slot)
@@ -22,21 +31,6 @@ func alter_save(slot,item,change):
 		"TimePlayed": time_played = change
 	save_game()
 	
-	
-func new_save():
-	var save_dict = {
-		"TimePlayed" : 0,
-		"username" : "Emerald",
-		"position" : Vector3(0,0,0)
-	}
-	return save_dict
-func save():
-	var save_dict = {
-		"TimePlayed" : time_played,
-		"username" : "Emerald",
-		"position" : Vector3(0,0,0)
-	}
-	return save_dict
 
 func create_empty():
 	var new_save_file = FileAccess.open(file_path,FileAccess.WRITE)
@@ -59,6 +53,12 @@ func save_game():
 	
 	save_game.store_line(json_string)
 
+func set_file(num):
+	current_file = num
+	match current_file:
+		1: file_path = "user://save1.save"
+		2: file_path = "user://save2.save"
+		3: file_path = "user://save3.save"
 
 func load_game():
 	if not FileAccess.file_exists(file_path):return false
@@ -70,6 +70,6 @@ func load_game():
 		var json = JSON.new()
 		var parse_result = json.parse(json_string)
 		var node_data = json.get_data()
-		
+		print(node_data)
 		return node_data
 	

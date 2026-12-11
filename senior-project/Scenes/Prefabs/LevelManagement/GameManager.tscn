@@ -5,6 +5,6 @@
 
 [node name="GameManager" type="Node3D" unique_id=762158510]
 script = ExtResource("1_cxue2")
-character_items = Array[int]([1, 2])
+character_items = Array[int]([1, 1, 1, 1, 1, 0])
 
 [node name="hub_blockout_v2" parent="." unique_id=1653858458 instance=ExtResource("2_cjmvj")]

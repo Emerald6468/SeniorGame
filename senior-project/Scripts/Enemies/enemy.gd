@@ -188,6 +188,7 @@ func _ready() -> void:
 	#enemies allready put into level
 	if !made_by_nest: level_parent.total_enemies += 1
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	status_tracker()
 	

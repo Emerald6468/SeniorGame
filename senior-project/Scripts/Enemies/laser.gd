@@ -5,6 +5,7 @@ var angle : Basis
 var target : Vector3
 #var speed : float = 5.0
 
+@warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
 	var forward_dir = -global_transform.basis.z.normalized()
 	var speed = (forward_dir/3)

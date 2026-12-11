@@ -4,10 +4,13 @@ var timer = false
 var time = 1
 var cur_time:int
 var cur_slot = SaveSystem.current_file
-@export_enum("Sword", "Spear", "Mace") var character_items: Array[int]
+@export_enum("Splitshot","BigNSlow") var character_items: Array[int]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	for i in range(len(character_items)):
+		match character_items[i]:
+			0: print("0000")
+			1:ItemManager.bignslow = true; ItemManager.size_modifier += 2
 
 func game_clock():
 	if !timer:

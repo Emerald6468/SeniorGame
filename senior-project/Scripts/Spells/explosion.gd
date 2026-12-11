@@ -52,6 +52,7 @@ func get_knockback(target,point):
 	get_knock(target,knockback_direction,knockback_distance)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if ready_togo and current_knockbacks == 0: print("delete");queue_free()
 	var body_list
@@ -61,7 +62,7 @@ func _process(delta: float) -> void:
 			if body is Enemy or body is Player: found_collisions = true
 			if body is Enemy:
 				var point = body.global_position
-				body.got_hit("Explosion",25.1)
+				body.got_hit("Explosion",50.1)
 				get_knockback(body,point)
 			if body is Player:
 				var point = body.get_node("Head").global_position

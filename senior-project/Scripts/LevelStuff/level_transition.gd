@@ -23,6 +23,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if teleport_collision.has_overlapping_bodies():
 		var body_list = teleport_collision.get_overlapping_bodies()
