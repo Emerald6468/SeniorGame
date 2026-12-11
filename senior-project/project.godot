@@ -25,6 +25,7 @@ buses/default_bus_layout="uid://vpsy8g1lsbmt"
 
 Global="*uid://4qagi1gsy4k4"
 SceneLoader="*uid://dj27j0d7isuql"
+SaveSystem="*uid://dom5fu4buwh1b"
 
 [display]
 
@@ -48,6 +49,14 @@ folder_colors={
 "res://Scenes/Prefabs/Enemies/": "purple",
 "res://Scenes/UI/": "pink",
 "res://Scripts/": "green",
+"res://Scripts/Globals/": "teal",
+"res://Scripts/LevelStuff/": "green",
+"res://Scripts/NPC/": "teal",
+"res://Scripts/Player/": "green",
+"res://Scripts/PlinkoStuff/": "teal",
+"res://Scripts/Shaders/": "green",
+"res://Scripts/ShopStuff/": "teal",
+"res://Scripts/Spells/": "green",
 "res://Scripts/UI Stuff/": "pink",
 "res://addons/": "gray"
 }
