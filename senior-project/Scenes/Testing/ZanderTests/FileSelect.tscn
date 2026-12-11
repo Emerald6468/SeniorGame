@@ -4,10 +4,24 @@
 [ext_resource type="Texture2D" uid="uid://dlrqnscyksa10" path="res://ScreenCaptures/LevelCapture100000000.png" id="2_26ikw"]
 [ext_resource type="Shader" uid="uid://b8v850dxvjdqg" path="res://Scenes/Testing/ZanderTests/Blur2.gdshader" id="2_shpr4"]
 [ext_resource type="Script" uid="uid://d11kfgsd6jgt" path="res://addons/AutoSizeText/ui/AutoSizeLabel.gd" id="4_qycfo"]
+[ext_resource type="Texture2D" uid="uid://djv714f63r4le" path="res://Assets/UI/Pause Menu/Unselected_Exit.png" id="5_qycfo"]
+[ext_resource type="Texture2D" uid="uid://b7dsmoxskus4x" path="res://Assets/UI/Pause Menu/Selected_Exit.png" id="6_f2nid"]
+[ext_resource type="Shader" uid="uid://d1bh80sj5446f" path="res://Scripts/Shaders/hurt.gdshader" id="7_ufqh0"]
+[ext_resource type="Script" uid="uid://d3i0jm22o0ihh" path="res://Scripts/Shaders/hurt_shader.gd" id="8_8qjvd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mjyor"]
 shader = ExtResource("2_shpr4")
 shader_parameter/radius = 4.965
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oioww"]
+shader = ExtResource("7_ufqh0")
+shader_parameter/blood_color = Color(0.6058122, 0.07195588, 0.14079654, 1)
+shader_parameter/size = 0.11600000551
+shader_parameter/softness = 1.0
+shader_parameter/roughness = 0.234000011115
+shader_parameter/pulse_speed = 1.63600007771
+shader_parameter/pulse_amount = 0.582000027645
+shader_parameter/max_alpha = 0.85
 
 [node name="FileSelect" type="Control" unique_id=636798418]
 layout_mode = 3
@@ -33,6 +47,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -7.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 50
@@ -78,7 +94,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.19700001
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.8880001
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 120
@@ -185,6 +201,71 @@ script = ExtResource("4_qycfo")
 watch_text_change = true
 metadata/_custom_type_script = "uid://d11kfgsd6jgt"
 
+[node name="Exit" type="TextureButton" parent="MarginContainer/Control" unique_id=1317566138]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 905.0
+offset_right = 245.0
+offset_bottom = 984.0
+texture_normal = ExtResource("5_qycfo")
+texture_hover = ExtResource("6_f2nid")
+
+[node name="Panel2" type="Panel" parent="MarginContainer/Control" unique_id=2039620361]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.72300005
+anchor_top = 0.94900006
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 17
+
+[node name="Delete" type="Button" parent="MarginContainer/Control/Panel2" unique_id=318624636]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+flat = true
+
+[node name="AutoSizeLabel" type="Label" parent="MarginContainer/Control/Panel2" unique_id=1270142063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.9041207, 0.7025532, 0.81548905, 1)
+theme_override_font_sizes/font_size = 38
+text = "DELETE"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+resize_font_to_fit = true
+script = ExtResource("4_qycfo")
+metadata/_custom_type_script = "uid://d11kfgsd6jgt"
+
+[node name="HurtShader" type="ColorRect" parent="." unique_id=252562623]
+visible = false
+material = SubResource("ShaderMaterial_oioww")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.24477637, 0.2447764, 0.24477637, 1)
+script = ExtResource("8_8qjvd")
+
 [connection signal="pressed" from="MarginContainer/Control/HBoxContainer/Panel/Save1" to="." method="_on_save_1_pressed"]
 [connection signal="pressed" from="MarginContainer/Control/HBoxContainer/Panel2/Save2" to="." method="_on_save_2_pressed"]
 [connection signal="pressed" from="MarginContainer/Control/HBoxContainer/Panel3/Save3" to="." method="_on_save_3_pressed"]
+[connection signal="pressed" from="MarginContainer/Control/Exit" to="." method="_on_exit_pressed"]
+[connection signal="toggled" from="MarginContainer/Control/Panel2/Delete" to="." method="_on_delete_toggled"]
