@@ -13,6 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://cjxqwj44mpj7q" path="res://Assets/Textures/wood1.png" id="9_xgyj5"]
 [ext_resource type="Texture2D" uid="uid://drv8h1gxijfdi" path="res://Assets/Textures/frame.png" id="10_aq4nt"]
 [ext_resource type="Texture2D" uid="uid://cevxplog3uoh3" path="res://Assets/Textures/window1.png" id="11_ddlu4"]
+[ext_resource type="PackedScene" uid="uid://c54sjqmva64y" path="res://Scenes/Prefabs/Buildings/rowhouse_1.tscn" id="12_wxkqu"]
+[ext_resource type="Texture2D" uid="uid://ycu4bqadrw1p" path="res://Assets/Textures/wallbrick1.png" id="13_53k4g"]
+[ext_resource type="ArrayMesh" uid="uid://bipmqocgib42k" path="res://Assets/Meshes/Buildings/Building3.tres" id="13_bg0b5"]
+[ext_resource type="Texture2D" uid="uid://i26anmpw7d0k" path="res://Assets/Textures/floortile6.png" id="15_xgyj5"]
+[ext_resource type="Texture2D" uid="uid://etwyoinend70" path="res://Assets/Textures/frame3.png" id="16_aq4nt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yoqnx"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -26,8 +31,32 @@ background_mode = 2
 sky = SubResource("Sky_fuqwi")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ij0r"]
+albedo_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+albedo_texture = ExtResource("5_wxkqu")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xgyj5"]
+albedo_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+albedo_texture = ExtResource("5_wxkqu")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53k4g"]
+albedo_color = Color(0.390213, 0.3906467, 0.41796875, 1)
+albedo_texture = ExtResource("5_wxkqu")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1enhy"]
 albedo_texture = ExtResource("2_vgpiy")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5rgrq"]
+albedo_color = Color(0.390213, 0.3906467, 0.41796875, 1)
+albedo_texture = ExtResource("5_wxkqu")
 uv1_scale = Vector3(0.1, 0.1, 0.1)
 uv1_triplanar = true
 
@@ -240,6 +269,32 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AADsQAAAmkAAAC7AAACuQAAAmkAAAC7AAACuQAAAoD4AAC7AAADsQAAAoD4AAC7AAADsQAAAoD4AACTAAACuQAAAoD4AACTAAACuQAAAmkAAACTAAADsQAAAmkAAACTAAACuwAAAmkAAAC7AAADswAAAmkAAAC7AAADswAAAoD4AAC7AAACuwAAAoD4AAC7AAACuwAAAoD4AACTAAADswAAAoD4AACTAAADswAAAmkAAACTAAACuwAAAmkAAACTAAACuwAAAmkAAACRAAADswAAAmkAAACRAAADswAAAoD4AACRAAACuwAAAoD4AACRAAACuwAAAoD4AAC5AAADswAAAoD4AAC5AAADswAAAmkAAAC5AAACuwAAAmkAAAC5AAADsQAAAmkAAACRAAACuQAAAmkAAACRAAACuQAAAoD4AACRAAADsQAAAoD4AACRAAADsQAAAoD4AAC5AAACuQAAAoD4AAC5AAACuQAAAmkAAAC5AAADsQAAAmkAAAC5A/////wAA/7//////AAD/v/////8AAP+//////wAA/7//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/////8AAP+//////wAA/7//////AAD/v/////8AAP+//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//////////P/////////8//////////z//////////P/9//3////+//3//f////7//f/9/////v/9//3////+//////////z//////////P/////////8//////////z//f/9/////v/9//3////+//3//f////7//f/9/////vw==")
 }]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnonl"]
+albedo_color = Color(0.5390625, 0.37927604, 0.3579712, 1)
+albedo_texture = ExtResource("13_53k4g")
+metallic_specular = 0.0
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ii6d"]
+albedo_color = Color(0.5390625, 0.37927604, 0.3579712, 1)
+albedo_texture = ExtResource("13_53k4g")
+metallic_specular = 0.0
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0kp2"]
+albedo_color = Color(0.6156863, 0.6156863, 0.6156863, 1)
+albedo_texture = ExtResource("15_xgyj5")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_offset = Vector3(0, 0, 0.25)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3x1y"]
+albedo_color = Color(0.6171875, 0.6171875, 0.6171875, 1)
+albedo_texture = ExtResource("16_aq4nt")
+uv1_scale = Vector3(1, 0.1, 0.1)
+uv1_offset = Vector3(0.5, 0, 0)
+uv1_triplanar = true
+
 [node name="Hall3" type="Node3D" unique_id=851948298]
 script = ExtResource("1_8kr7a")
 auto_complete = true
@@ -261,43 +316,43 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 11.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.753788, -0.25, -33.361862)
 use_collision = true
 size = Vector3(10, 0.5, 34.262)
-material = SubResource("StandardMaterial3D_1enhy")
+material = SubResource("StandardMaterial3D_5ij0r")
 
 [node name="Floor8" type="CSGBox3D" parent="Geo/Floor1" unique_id=1891648222 groups=["Collidable_enviroment"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 35.291637, 0, -46.11844)
 use_collision = true
 size = Vector3(10, 0.5, 28.92)
-material = SubResource("StandardMaterial3D_1enhy")
+material = SubResource("StandardMaterial3D_xgyj5")
 
 [node name="Floor7" type="CSGBox3D" parent="Geo/Floor1" unique_id=289872156 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.910275, 0, -24.695518)
 use_collision = true
 size = Vector3(15, 0.5, 83.653)
-material = SubResource("StandardMaterial3D_1enhy")
+material = SubResource("StandardMaterial3D_xgyj5")
 
 [node name="Floor9" type="CSGBox3D" parent="Geo/Floor1" unique_id=511843956 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.74542, 0, -94.07919)
 use_collision = true
 size = Vector3(5, 0.5, 56.527)
-material = SubResource("StandardMaterial3D_1enhy")
+material = SubResource("StandardMaterial3D_xgyj5")
 
 [node name="Floor5" type="CSGBox3D" parent="Geo/Floor1" unique_id=868664589 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.323963, 0, -104.740005)
 use_collision = true
 size = Vector3(10, 0.5, 34.262)
-material = SubResource("StandardMaterial3D_1enhy")
+material = SubResource("StandardMaterial3D_xgyj5")
 
 [node name="Floor2" type="CSGBox3D" parent="Geo/Floor1" unique_id=305321337 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0655327, 0, -52.395706)
 use_collision = true
 size = Vector3(58.9422, 0.5, 72.13269)
-material = SubResource("StandardMaterial3D_1enhy")
+material = SubResource("StandardMaterial3D_xgyj5")
 
 [node name="Floor3" type="CSGBox3D" parent="Geo/Floor1" unique_id=537972126 groups=["Collidable_enviroment"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 45.157845, 0, 33.361862)
 use_collision = true
 size = Vector3(35, 0.5, 125)
-material = SubResource("StandardMaterial3D_1enhy")
+material = SubResource("StandardMaterial3D_53k4g")
 
 [node name="Floor6" type="CSGBox3D" parent="Geo/Floor1" unique_id=1474608870 groups=["Collidable_enviroment"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -75.41589, 0, -66.869965)
@@ -309,7 +364,7 @@ material = SubResource("StandardMaterial3D_1enhy")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -21.46922, 0, -141.52203)
 use_collision = true
 size = Vector3(40, 0.5, 215.79028)
-material = SubResource("StandardMaterial3D_1enhy")
+material = SubResource("StandardMaterial3D_5rgrq")
 
 [node name="Floor2" type="CSGBox3D" parent="Geo" unique_id=1956471444 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.753788, 22.60649, -33.361862)
@@ -1261,6 +1316,404 @@ mesh = SubResource("ArrayMesh_5rgrq")
 [node name="MeshInstance3D24" type="MeshInstance3D" parent="Geo" unique_id=508118956]
 transform = Transform3D(-4.371138e-08, 0, 1, 0, 1, 0, -1, 0, -4.371138e-08, -89.400986, 13.2760725, -160.45847)
 mesh = SubResource("ArrayMesh_5rgrq")
+
+[node name="Buildings" type="Node3D" parent="." unique_id=134681540]
+
+[node name="Rowhouses" type="Node3D" parent="Buildings" unique_id=36668357]
+
+[node name="rowhouse1" parent="Buildings/Rowhouses" unique_id=1621268391 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6100254, 0, 16.999739)
+
+[node name="rowhouse2" parent="Buildings/Rowhouses" unique_id=182773112 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.360025, 0, 16.999739)
+
+[node name="rowhouse3" parent="Buildings/Rowhouses" unique_id=992228154 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.110025, 0, 16.999739)
+
+[node name="rowhouse4" parent="Buildings/Rowhouses" unique_id=808550720 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.860025, 0, 16.999739)
+
+[node name="rowhouse5" parent="Buildings/Rowhouses" unique_id=1151781282 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.610023, 0, 16.999739)
+
+[node name="rowhouse6" parent="Buildings/Rowhouses" unique_id=1759026291 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.360023, 0, 16.999739)
+
+[node name="rowhouse19" parent="Buildings/Rowhouses" unique_id=1780906315 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.05769, 0, 98.803764)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse39" parent="Buildings/Rowhouses" unique_id=15420317 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.05769, 0, 105.80598)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse40" parent="Buildings/Rowhouses" unique_id=757656546 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 28.288305, 0, 118.78986)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse41" parent="Buildings/Rowhouses" unique_id=1817399135 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 21.286093, 0, 118.78986)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse20" parent="Buildings/Rowhouses" unique_id=711744719 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.05769, 0, 92.053764)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse47" parent="Buildings/Rowhouses" unique_id=1588599642 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.703476, 0, 98.97192)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse48" parent="Buildings/Rowhouses" unique_id=820908242 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.703476, 0, 91.9697)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse50" parent="Buildings/Rowhouses" unique_id=1558484708 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.65349, 0, 84.45224)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse51" parent="Buildings/Rowhouses" unique_id=557549191 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.6557, 0, 84.45224)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse73" parent="Buildings/Rowhouses" unique_id=1132391843 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.896706, 0, 84.45224)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse74" parent="Buildings/Rowhouses" unique_id=1088628299 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.89892, 0, 84.45224)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse77" parent="Buildings/Rowhouses" unique_id=673216124 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 71.45798, 0, 64.081696)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse78" parent="Buildings/Rowhouses" unique_id=511942448 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 71.45798, 0, 71.08391)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse75" parent="Buildings/Rowhouses" unique_id=837510775 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.63262, 0, 84.45224)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse76" parent="Buildings/Rowhouses" unique_id=669912439 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95.634834, 0, 84.45224)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse49" parent="Buildings/Rowhouses" unique_id=1677974082 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.703476, 0, 105.72192)
+surface_material_override/3 = SubResource("StandardMaterial3D_5ii6d")
+
+[node name="rowhouse52" parent="Buildings/Rowhouses" unique_id=1917094439 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.703476, 0, 129.10217)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse53" parent="Buildings/Rowhouses" unique_id=1443385628 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.703476, 0, 122.09996)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse54" parent="Buildings/Rowhouses" unique_id=558840590 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.703476, 0, 135.85217)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse55" parent="Buildings/Rowhouses" unique_id=1830806519 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.703476, 0, 142.74098)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse56" parent="Buildings/Rowhouses" unique_id=1185494581 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.703476, 0, 149.49098)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse57" parent="Buildings/Rowhouses" unique_id=504914725 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 61.702904, 0, 156.1502)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse58" parent="Buildings/Rowhouses" unique_id=775437545 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 54.947395, 0, 156.1502)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse62" parent="Buildings/Rowhouses" unique_id=1693403809 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 48.017338, 0, 156.1502)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse59" parent="Buildings/Rowhouses" unique_id=2118800235 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 68.4529, 0, 156.1502)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse60" parent="Buildings/Rowhouses" unique_id=243956116 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 75.34171, 0, 156.1502)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse61" parent="Buildings/Rowhouses" unique_id=1691687262 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 82.09171, 0, 156.1502)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse63" parent="Buildings/Rowhouses" unique_id=828507655 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 150.72719)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse64" parent="Buildings/Rowhouses" unique_id=1420186197 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 143.97719)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse65" parent="Buildings/Rowhouses" unique_id=460650072 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 137.0884)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse66" parent="Buildings/Rowhouses" unique_id=1154480277 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 130.3384)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse67" parent="Buildings/Rowhouses" unique_id=1163874511 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 123.49286)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse68" parent="Buildings/Rowhouses" unique_id=1309344795 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 116.74286)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse69" parent="Buildings/Rowhouses" unique_id=1318257368 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 109.854065)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse70" parent="Buildings/Rowhouses" unique_id=297785450 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 103.104065)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse71" parent="Buildings/Rowhouses" unique_id=361749708 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 96.232285)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse72" parent="Buildings/Rowhouses" unique_id=1392394987 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 103.5013, 0, 89.482285)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse21" parent="Buildings/Rowhouses" unique_id=1418816348 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.05769, 0, 85.303764)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse22" parent="Buildings/Rowhouses" unique_id=1698799370 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.05769, 0, 78.553764)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse23" parent="Buildings/Rowhouses" unique_id=551010432 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.05769, 0, 71.803764)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse24" parent="Buildings/Rowhouses" unique_id=652025072 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.057692, 0, 65.053764)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse25" parent="Buildings/Rowhouses" unique_id=676142527 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.62672, 0, 70.97144)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse26" parent="Buildings/Rowhouses" unique_id=608588207 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.6267195, 0, 77.72144)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse27" parent="Buildings/Rowhouses" unique_id=1123241388 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.626719, 0, 84.47144)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse28" parent="Buildings/Rowhouses" unique_id=1797189375 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.626718, 0, 91.22144)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse29" parent="Buildings/Rowhouses" unique_id=341808312 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.6267176, 0, 97.97144)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse30" parent="Buildings/Rowhouses" unique_id=51176597 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.6267152, 0, 104.72144)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse31" parent="Buildings/Rowhouses" unique_id=1365247257 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.626718, 0, 111.665924)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse32" parent="Buildings/Rowhouses" unique_id=2037584396 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.6267176, 0, 118.415924)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse33" parent="Buildings/Rowhouses" unique_id=476446232 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 3.6267152, 0, 125.165924)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse34" parent="Buildings/Rowhouses" unique_id=331961687 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 13.789383, 0, 137.5906)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse35" parent="Buildings/Rowhouses" unique_id=1523249315 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 13.789385, 0, 144.5351)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse36" parent="Buildings/Rowhouses" unique_id=428497119 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 13.789385, 0, 151.2851)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse37" parent="Buildings/Rowhouses" unique_id=331169960 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 13.789383, 0, 158.0351)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse38" parent="Buildings/Rowhouses" unique_id=255629966 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 13.789383, 0, 164.88593)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse42" parent="Buildings/Rowhouses" unique_id=24961313 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 18.084812, 0, 163.73643)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse43" parent="Buildings/Rowhouses" unique_id=915183472 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 18.084808, 0, 156.79195)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse44" parent="Buildings/Rowhouses" unique_id=1185666046 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 18.08481, 0, 150.04195)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse45" parent="Buildings/Rowhouses" unique_id=2120507663 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 18.084812, 0, 143.29195)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse46" parent="Buildings/Rowhouses" unique_id=1668484364 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, 18.084812, 0, 136.44112)
+surface_material_override/3 = SubResource("StandardMaterial3D_tnonl")
+
+[node name="rowhouse10" parent="Buildings/Rowhouses" unique_id=773050781 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.64945, 0, 16.999739)
+
+[node name="rowhouse11" parent="Buildings/Rowhouses" unique_id=1944122712 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.89945, 0, 16.999739)
+
+[node name="rowhouse16" parent="Buildings/Rowhouses" unique_id=1435083891 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.2473, 0, 16.999739)
+
+[node name="rowhouse18" parent="Buildings/Rowhouses" unique_id=1945570928 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.12131, 0, 16.999739)
+
+[node name="rowhouse17" parent="Buildings/Rowhouses" unique_id=266317551 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.4973, 0, 16.999739)
+
+[node name="rowhouse12" parent="Buildings/Rowhouses" unique_id=895794742 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.14945, 0, 16.999739)
+
+[node name="rowhouse13" parent="Buildings/Rowhouses" unique_id=1202948203 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.39945, 0, 16.999739)
+
+[node name="rowhouse14" parent="Buildings/Rowhouses" unique_id=1264999825 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.64945, 0, 16.999739)
+
+[node name="rowhouse15" parent="Buildings/Rowhouses" unique_id=1274645515 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.899448, 0, 16.999739)
+
+[node name="rowhouse7" parent="Buildings/Rowhouses" unique_id=1283652337 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.06496, 0, 16.999739)
+
+[node name="rowhouse8" parent="Buildings/Rowhouses" unique_id=329248087 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3149605, 0, 16.999739)
+
+[node name="rowhouse9" parent="Buildings/Rowhouses" unique_id=1765278979 instance=ExtResource("12_wxkqu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5649605, 0, 16.999739)
+
+[node name="Stores" type="Node3D" parent="Buildings" unique_id=516157127]
+
+[node name="Store1" type="MeshInstance3D" parent="Buildings/Stores" unique_id=1461748501]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, -13.930435, 0, 51.560257)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store2" type="MeshInstance3D" parent="Buildings/Stores" unique_id=2019878419]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, -36.112846, 0, 51.560257)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store3" type="MeshInstance3D" parent="Buildings/Stores" unique_id=966265445]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, 29.117226, 0, 51.560257)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store4" type="MeshInstance3D" parent="Buildings/Stores" unique_id=466116973]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, 50.833042, 0, 51.560257)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store6" type="MeshInstance3D" parent="Buildings/Stores" unique_id=555773103]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, 153.84477, -7.6293945e-06, 229.0615)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store9" type="MeshInstance3D" parent="Buildings/Stores" unique_id=1575705516]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, 184.27724, -7.6293945e-06, 229.0615)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store7" type="MeshInstance3D" parent="Buildings/Stores" unique_id=1065606640]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, 131.47507, -7.6293945e-06, 229.0615)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store8" type="MeshInstance3D" parent="Buildings/Stores" unique_id=942990072]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, 105.62791, -7.6293945e-06, 229.0615)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store10" type="MeshInstance3D" parent="Buildings/Stores" unique_id=578155618]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, 83.3574, -7.6293945e-06, 229.0615)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Store5" type="MeshInstance3D" parent="Buildings/Stores" unique_id=1484377561]
+transform = Transform3D(-1, 0, -1.5893256e-08, 0, 1, 0, 1.5893256e-08, 0, -1, 82.65976, 0, 51.560257)
+mesh = ExtResource("13_bg0b5")
+
+[node name="Sidewalks" type="Node3D" parent="Buildings" unique_id=266040246]
+
+[node name="CSGBox3D68" type="CSGBox3D" parent="Buildings/Sidewalks" unique_id=1812566438 groups=["Collidable_enviroment"]]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 21.821358, 0.00011062622, 19.298197)
+use_collision = true
+collision_mask = 7
+size = Vector3(126.69244, 0.125, 4.950243)
+material = SubResource("StandardMaterial3D_i0kp2")
+
+[node name="CSGBox3D69" type="CSGBox3D" parent="Buildings/Sidewalks" unique_id=574921246 groups=["Collidable_enviroment"]]
+transform = Transform3D(-2.1855692e-07, 0, 1, 0, 1, 0, -1, 0, -2.1855692e-07, 21.79248, 0.00011062622, 22.285212)
+use_collision = true
+collision_mask = 7
+size = Vector3(1.0327148, 0.125, 126.49878)
+material = SubResource("StandardMaterial3D_a3x1y")
+
+[node name="CSGBox3D70" type="CSGBox3D" parent="Buildings/Sidewalks" unique_id=1759146193 groups=["Collidable_enviroment"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 21.79248, 0.00011062622, 49.22719)
+use_collision = true
+collision_mask = 7
+size = Vector3(126.69244, 0.125, 4.950243)
+material = SubResource("StandardMaterial3D_i0kp2")
+
+[node name="CSGBox3D71" type="CSGBox3D" parent="Buildings/Sidewalks" unique_id=1478351888 groups=["Collidable_enviroment"]]
+transform = Transform3D(1.3113414e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113414e-07, 21.821358, 0.00011062622, 46.240173)
+use_collision = true
+collision_mask = 7
+size = Vector3(1.0327148, 0.125, 126.49878)
+material = SubResource("StandardMaterial3D_a3x1y")
+
+[node name="CSGBox3D72" type="CSGBox3D" parent="Buildings/Sidewalks" unique_id=1874776408 groups=["Collidable_enviroment"]]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 101.34245, 0.00011062622, 191.72159)
+use_collision = true
+collision_mask = 7
+size = Vector3(190.03519, 0.125, 4.950243)
+material = SubResource("StandardMaterial3D_i0kp2")
+
+[node name="CSGBox3D73" type="CSGBox3D" parent="Buildings/Sidewalks" unique_id=1664948261 groups=["Collidable_enviroment"]]
+transform = Transform3D(-2.1855692e-07, 0, 1, 0, 1, 0, -1, 0, -2.1855692e-07, 101.28381, 0.00011062622, 194.7086)
+use_collision = true
+collision_mask = 7
+size = Vector3(1.0327148, 0.125, 189.90106)
+material = SubResource("StandardMaterial3D_a3x1y")
+
+[node name="CSGBox3D74" type="CSGBox3D" parent="Buildings/Sidewalks" unique_id=2016749506 groups=["Collidable_enviroment"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 101.28381, 0.00011062622, 226.81505)
+use_collision = true
+collision_mask = 7
+size = Vector3(190.03519, 0.125, 4.950243)
+material = SubResource("StandardMaterial3D_i0kp2")
+
+[node name="CSGBox3D75" type="CSGBox3D" parent="Buildings/Sidewalks" unique_id=1691062125 groups=["Collidable_enviroment"]]
+transform = Transform3D(1.3113414e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113414e-07, 101.34245, 0.00011062622, 223.82803)
+use_collision = true
+collision_mask = 7
+size = Vector3(1.0327148, 0.125, 189.90106)
+material = SubResource("StandardMaterial3D_a3x1y")
 
 [node name="EndPoint" parent="." unique_id=401920304 instance=ExtResource("3_vgpiy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169.13364, 0, 246.03246)
