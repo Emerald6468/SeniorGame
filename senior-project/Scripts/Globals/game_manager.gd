@@ -10,7 +10,7 @@ func _ready() -> void:
 	for i in range(len(character_items)):
 		match character_items[i]:
 			0: print("0000")
-			1:ItemManager.bignslow = true; ItemManager.size_modifier += 2
+			1:ItemManager.speed_modifier = 0.2; ItemManager.size_modifier += 2
 
 func game_clock():
 	if !timer:

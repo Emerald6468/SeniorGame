@@ -111,18 +111,13 @@ func setspell(spell:String):
 	spell_cost = all_costs[spell_num]
 	spell_pop = all_pops[spell_num]
 	
-	#item modifiers
-	if ItemManager.bignslow: 
-		print("test")
-		size_modifier = ItemManager.size_modifier
-		spell_speed = 5
 
 func get_cooldown():
 	return cast_time
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	size_modifier = ItemManager.size_modifier
 	pop.stream = ResourceLoader.load(spell_pop)
 	cast.play()
 	facing = global_rotation
@@ -158,7 +153,7 @@ func dissapear():
 func _process(delta: float) -> void:
 	if !found_collisions:
 		var forward_dir = -global_transform.basis.z.normalized()
-		var speed = (forward_dir) * spell_speed * delta
+		var speed = (forward_dir) * (spell_speed * ItemManager.speed_modifier) * delta
 		#print("Spell: " + spell_name + " speed " + str(spell_speed) + " at " + str(speed))
 		global_translate(speed)
 	#Collision

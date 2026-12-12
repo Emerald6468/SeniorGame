@@ -11,7 +11,7 @@ extends Control
 var splash_screens : Array
 
 func get_screens() -> void:
-	var splash_screens = splash_screen_container.get_children()
+	splash_screens = splash_screen_container.get_children()
 	for screen in splash_screens:
 		screen.modulate.a = 0.0
 
@@ -24,12 +24,14 @@ func fade() -> void:
 		var tween = self.create_tween()
 		tween.tween_interval(in_time)
 		tween.tween_property(screen, "modulate:a", 1.0, fade_in_time)
+		screen.play()
 		tween.tween_interval(pause_time)
-		tween.tween_proprety(screen, "modulate:a", 0.0, fade_out_time)
+		tween.tween_property(screen, "modulate:a", 0.0, fade_out_time)
 		tween.tween_interval(out_time)
 		await tween.finished
 	get_tree().change_scene_to_packed(load_scene)
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_pressed():
-		get_tree().change_scene_to_packed(load_scene)
+	pass
+	#if event.is_pressed():
+		#get_tree().change_scene_to_packed(load_scene)
