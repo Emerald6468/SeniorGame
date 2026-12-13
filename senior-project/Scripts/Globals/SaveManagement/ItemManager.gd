@@ -5,9 +5,15 @@ extends Node
 var size_modifier = 1.0
 var sSpeedMod = 1.0
 
+#movement mods
+var rSpeedMod = 1.0
+var jump_height_mod = 1.0
+
 func reset():
 	size_modifier = 1.0
 	sSpeedMod = 1.0
+	rSpeedMod = 1.0
+	jump_height_mod = 1.0
 
 @export var new_item_mode = false
 @export var playtest_mode = false
@@ -15,7 +21,7 @@ func reset():
 const items = {
 	"SpeedBoost":0,
 	"BigNSlow":0,
-	"JumpTime":3,
+	"JumpTime":0,
 	"Kirk":0,
 	"Apple":0,
 	}

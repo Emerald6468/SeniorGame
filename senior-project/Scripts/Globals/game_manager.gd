@@ -26,10 +26,13 @@ func _ready() -> void:
 	print("final"+str(SaveSystem.load_game()["current_items"]))
 	for item in item_amounts:
 		match item:
-			"SpeedBoost":for i in range(item_amounts[item]):print("test")
+			"SpeedBoost":for i in range(item_amounts[item]):
+				ItemManager.rSpeedMod += .5
 			"BigNSlow":for i in range(item_amounts[item]):
 				if ItemManager.sSpeedMod > .3:  ItemManager.sSpeedMod -= .2
 				ItemManager.size_modifier += 3
+			"JumpTime":for i in range(item_amounts[item]):
+				ItemManager.jump_height_mod += .3
 			
 
 

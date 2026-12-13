@@ -5,15 +5,6 @@
 
 [node name="GameManager" type="Node3D" unique_id=762158510]
 script = ExtResource("1_cxue2")
-start_scene_name = "Hall1"
 
 [node name="ItemSelector" type="Node" parent="." unique_id=132677716]
 script = ExtResource("3_6eruf")
-playtest_mode = true
-item_amounts = {
-"Apple": 0,
-"BigNSlow": 2,
-"JumpTime": 3,
-"Kirk": 2,
-"SpeedBoost": 0
-}

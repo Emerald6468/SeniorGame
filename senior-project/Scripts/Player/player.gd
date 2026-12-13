@@ -275,7 +275,7 @@ func _physics_process(delta: float) -> void:
 			last_wall_jumped = last_collision
 			#print(str(last_wall_jumped))
 			jump.play()
-			velocity.y = JUMP_VELOCITY
+			velocity.y = cur_jump
 #endregion
 
 #region Movement
@@ -289,7 +289,7 @@ func _physics_process(delta: float) -> void:
 	get_node("UI").toggle_speedlines(is_sliding)
 	#keeps minimum speed
 	if cur_speed < SPEED: cur_speed = SPEED
-	cur_jump = JUMP_VELOCITY
+	cur_jump = JUMP_VELOCITY * ItemManager.jump_height_mod
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir := Input.get_vector("Left", "Right", "Forward", "Backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -309,8 +309,8 @@ func _physics_process(delta: float) -> void:
 		headtilt("center")
 		tilt_finished = false
 	if direction:
-		velocity.x = direction.x * cur_speed
-		velocity.z = direction.z * cur_speed
+		velocity.x = direction.x * cur_speed * ItemManager.rSpeedMod
+		velocity.z = direction.z * cur_speed * ItemManager.rSpeedMod
 		#mana recharge
 		combat.mana_recharge(cur_speed)
 		

@@ -3,7 +3,7 @@
 [ext_resource type="Sky" uid="uid://ddv37ae8addi1" path="res://Assets/Sky/purplesky.tres" id="1_sqimt"]
 [ext_resource type="Texture2D" uid="uid://c50dme8fkyjf1" path="res://Assets/Placeholder/templategrid_albedo.png" id="2_6y3u3"]
 [ext_resource type="Texture2D" uid="uid://cjxqwj44mpj7q" path="res://Assets/Textures/wood1.png" id="3_mllui"]
-[ext_resource type="Script" uid="uid://jonrbbhp01q5" path="res://Scripts/player.gd" id="4_jqx48"]
+[ext_resource type="Script" uid="uid://jonrbbhp01q5" path="res://Scripts/Player/player.gd" id="4_jqx48"]
 [ext_resource type="PackedScene" uid="uid://deqlkyw53gem7" path="res://Scripts/Shaders/border_shader.tscn" id="5_jqx48"]
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="5_xlsxc"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="6_hgure"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://q1bcuxedsge5"]
 
-[ext_resource type="Script" uid="uid://jonrbbhp01q5" path="res://Scripts/player.gd" id="1_sm2rp"]
+[ext_resource type="Script" uid="uid://jonrbbhp01q5" path="res://Scripts/Player/player.gd" id="1_sm2rp"]
 [ext_resource type="Script" uid="uid://etlijeeg1lie" path="res://Scripts/Player/Combat.gd" id="2_68wta"]
 [ext_resource type="PackedScene" uid="uid://deqlkyw53gem7" path="res://Scripts/Shaders/border_shader.tscn" id="2_k7ict"]
 [ext_resource type="AudioStream" uid="uid://tp4khmc0ak8x" path="res://Assets/Audio/Old SFX/Running.wav" id="2_pv3ct"]
