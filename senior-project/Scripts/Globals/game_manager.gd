@@ -7,9 +7,21 @@ var cur_time:int
 var cur_slot = SaveSystem.current_file
 @onready var item_selector: Node = $ItemSelector
 
+@export_enum("Hub","Hall1") var start_scene_name = "Hub"
+var start_scene_path
+var STARTING_SCENE
+
+func set_scene(name):
+	match name:
+		"Hub":  start_scene_path = ("res://Scenes/Zones/Hub/hub_blockout_v2.tscn")
+		"Hall1": start_scene_path = ("res://Scenes/Zones/Zone1/Halls/hall_1.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void: 
-	var item_amounts = item_selector.item_amounts
+	set_scene(start_scene_name)
+	STARTING_SCENE = load(start_scene_path)
+	var starting_scene = STARTING_SCENE.instantiate()
+	add_child(starting_scene)
+	var item_amounts = item_selector.cur_items
 	SaveSystem.alter_save(cur_slot,"ItemDictionary",item_amounts)
 	print("final"+str(SaveSystem.load_game()["current_items"]))
 	for item in item_amounts:
