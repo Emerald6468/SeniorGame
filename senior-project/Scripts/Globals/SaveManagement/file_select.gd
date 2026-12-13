@@ -32,6 +32,7 @@ func save_button(num):
 		if !SaveSystem.load_game(): SaveSystem.create_empty()
 		else:
 			print("---Game Start---")
+			SaveSystem.came_from_save = true
 			get_tree().change_scene_to_file("res://Scenes/Prefabs/LevelManagement/GameManager.tscn")
 
 	else: SaveSystem.delete_save(num)
