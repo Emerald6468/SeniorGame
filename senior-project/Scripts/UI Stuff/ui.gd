@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 	#print(str(cur_mana))
 	#mana bar
 	mana.value = cur_mana
-	var rounded = snappedf(get_parent().base_speed,0.01)
+	var rounded = snappedf(get_parent().cur_speed,0.01)
 	speed.text = "Speed: " + str(rounded)
 	if right_hand.is_playing():right_casting = true
 	else: right_casting = false

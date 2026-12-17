@@ -17,6 +17,11 @@
 _data = [Vector2(0.007462688, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.1994948, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="Curve" id="Curve_ofsyp"]
+_limits = [0.0, 20.0, 0.0, 1.5]
+_data = [Vector2(0, 0), 0.0, 38.4689, 0, 0, Vector2(1.5, 20), 13.333333, 0.0, 1, 0]
+point_count = 2
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhunq"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
@@ -38,6 +43,7 @@ collision_mask = 9
 floor_snap_length = 0.2
 script = ExtResource("1_68wta")
 slide_curve = SubResource("Curve_b8ttq")
+acc_curve = SubResource("Curve_ofsyp")
 
 [node name="Combat" type="Node" parent="." unique_id=1829310361]
 script = ExtResource("2_68wta")

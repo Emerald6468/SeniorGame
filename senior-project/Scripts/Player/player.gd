@@ -130,10 +130,31 @@ func dev_commands():
 	
 func _ready() -> void:
 	set_collision()
-	
 	base_speed = SPEED
-	
 	max_slide_speed = max_speed + 5.0
+	
+
+#new movement code will be moved later
+var acceleration = 0.0
+var a_point = 0.0
+var a_paused = false
+var a_done = false
+@export var acc_curve:Curve
+
+var cur_speed
+
+
+func curve(c:Curve,c_length,c_point,c_paused):
+	if c_point < c_length:
+		if !c_paused:
+			c_point += 1.0/60
+			print(c_point)
+			c_paused = true
+			await get_tree().create_timer(1.0/60).timeout
+			c_paused = false
+	else: c_point = 0.0;print("reset");return true
+	match c:
+		acc_curve:acceleration = acc_curve.sample(c_point); a_point = c_point
 	
 
 func _physics_process(delta: float) -> void:
@@ -158,10 +179,11 @@ func _physics_process(delta: float) -> void:
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	#camera rotation for tilting
 	if input_dir.x != 0: camera.headtilt_manager(input_dir.x)
-
+	
 	if direction:
-		velocity.x = direction.x * base_speed * ItemManager.rSpeedMod
-		velocity.z = direction.z * base_speed * ItemManager.rSpeedMod
+		print(str(SPEED + acceleration))
+		velocity.x = direction.x * ((SPEED + acceleration) * ItemManager.rSpeedMod)
+		velocity.z = direction.z * ((SPEED + acceleration) * ItemManager.rSpeedMod)
 		#mana recharge
 		combat.mana_recharge(base_speed)
 		
@@ -175,7 +197,8 @@ func _physics_process(delta: float) -> void:
 			#increase speed normally
 			if on_ice: max_speed = 100
 			else: max_speed = og_max
-			if !is_crouching and !is_sliding: base_speed = move_toward(base_speed,max_speed,accel)
+			if !is_crouching and !is_sliding and !a_done: 
+				if await curve(acc_curve,1.5,a_point,a_paused): a_done = true
 			if Input.is_action_pressed("Slide"): #chooses slide or crouch
 				if base_speed >= slide_threshold: is_sliding = true
 				else: is_crouching = true
@@ -197,10 +220,12 @@ func _physics_process(delta: float) -> void:
 				camera.head.position.y = move_toward(camera.head_level,camera.head.position.y,.2)
 				slide.stop()
 		
-	else:
+	else: #DECCELERATION ZONE
 		running.stop()
 		slide.stop()
-		base_speed = move_toward(base_speed,SPEED,deccel)
+		acceleration = move_toward(acceleration, 0, deccel)
+		a_point = move_toward(a_point, 0, deccel/10)
+		a_done = false
 		velocity.x = move_toward(velocity.x, 0, abs(velocity.x)/5 + deccel/2)
 		velocity.z = move_toward(velocity.z, 0, abs(velocity.z)/5 + deccel/2)
 	if !is_on_floor():
@@ -213,17 +238,17 @@ func _physics_process(delta: float) -> void:
 		slide.stop()
 		running.stop()
 	
-		
+	
+	velocity += knockback_velocity
+	cur_speed = SPEED + acceleration 
 	move_and_slide()
 #endregion
 
 #COMBAT
 	combat.combat(delta)
-
-
 #Spells interactions on player
 	#fireball knockback
-	velocity += knockback_velocity
+
 
 #region NPC interactions
 	check_npc()

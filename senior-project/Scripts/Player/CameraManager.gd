@@ -54,7 +54,7 @@ func headtilt(tilt:String):
 
 func camera_update():
 	#FOV
-	cur_camera_fov = camera_fov + (player.base_speed *.6)
+	cur_camera_fov = camera_fov + (player.velocity.length() *.6)
 	camera.fov = cur_camera_fov
 	get_node("UI").toggle_speedlines(player.is_sliding)
 

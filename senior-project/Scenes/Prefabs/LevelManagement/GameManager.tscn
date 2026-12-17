@@ -9,3 +9,4 @@ start_scene_name = "Hall1"
 
 [node name="ItemSelector" type="Node" parent="." unique_id=132677716]
 script = ExtResource("3_6eruf")
+item_amounts = {}
