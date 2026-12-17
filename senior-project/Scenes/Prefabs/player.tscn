@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://q1bcuxedsge5"]
 
-[ext_resource type="Script" uid="uid://jonrbbhp01q5" path="res://Scripts/Player/player.gd" id="1_sm2rp"]
+[ext_resource type="Script" uid="uid://dq8yy2opcev4e" path="res://Scripts/Player/oldplayer.gd" id="1_68wta"]
 [ext_resource type="Script" uid="uid://etlijeeg1lie" path="res://Scripts/Player/Combat.gd" id="2_68wta"]
 [ext_resource type="PackedScene" uid="uid://deqlkyw53gem7" path="res://Scripts/Shaders/border_shader.tscn" id="2_k7ict"]
 [ext_resource type="AudioStream" uid="uid://tp4khmc0ak8x" path="res://Assets/Audio/Old SFX/Running.wav" id="2_pv3ct"]
@@ -10,11 +10,6 @@
 [ext_resource type="AudioStream" uid="uid://c6hbuyu8cokal" path="res://Assets/Audio/Old SFX/SFX_air_woosh(1).wav" id="5_v34u6"]
 [ext_resource type="AudioStream" uid="uid://p0oe7u4bdlgl" path="res://Assets/Audio/Old SFX/Slidestart.wav" id="6_ak25i"]
 [ext_resource type="AudioStream" uid="uid://xw121ahg4geb" path="res://Assets/Audio/Old SFX/Wrong.wav" id="7_fdt7q"]
-
-[sub_resource type="Curve" id="Curve_fdt7q"]
-_limits = [-9.0, 5.0, 0.0, 2.0]
-_data = [Vector2(0, 0), 0.0, -9.223934, 0, 0, Vector2(0.45, 5), 0.0, 0.0, 0, 0, Vector2(1.922, -0.1), 0.0, 0.0, 0, 0]
-point_count = 3
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhunq"]
 
@@ -35,8 +30,7 @@ radius = 1.209
 collision_layer = 2
 collision_mask = 9
 floor_snap_length = 0.2
-script = ExtResource("1_sm2rp")
-slide_curve = SubResource("Curve_fdt7q")
+script = ExtResource("1_68wta")
 
 [node name="Combat" type="Node" parent="." unique_id=1829310361]
 script = ExtResource("2_68wta")

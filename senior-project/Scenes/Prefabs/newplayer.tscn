@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dosfs42p828bn"]
+
+[ext_resource type="Script" uid="uid://jonrbbhp01q5" path="res://Scripts/Player/player.gd" id="1_kdo5b"]
+[ext_resource type="Script" uid="uid://etlijeeg1lie" path="res://Scripts/Player/Combat.gd" id="2_6n2cs"]
+[ext_resource type="PackedScene" uid="uid://deqlkyw53gem7" path="res://Scripts/Shaders/border_shader.tscn" id="3_f32hl"]
+[ext_resource type="AudioStream" uid="uid://tp4khmc0ak8x" path="res://Assets/Audio/Old SFX/Running.wav" id="4_rw1er"]
+[ext_resource type="Script" uid="uid://dsg738xqos7p4" path="res://Scripts/Player/player_audio.gd" id="5_6n2cs"]
+[ext_resource type="AudioStream" uid="uid://dwujkuabp5ysk" path="res://Assets/Audio/Old SFX/Jump.wav" id="5_t85qy"]
+[ext_resource type="AudioStream" uid="uid://bhhg8qfhgqspk" path="res://Assets/Audio/Old SFX/JumpLand.wav" id="6_fpoit"]
+[ext_resource type="AudioStream" uid="uid://c6hbuyu8cokal" path="res://Assets/Audio/Old SFX/SFX_air_woosh(1).wav" id="7_p8x5i"]
+[ext_resource type="AudioStream" uid="uid://p0oe7u4bdlgl" path="res://Assets/Audio/Old SFX/Slidestart.wav" id="8_s4gs6"]
+[ext_resource type="AudioStream" uid="uid://xw121ahg4geb" path="res://Assets/Audio/Old SFX/Wrong.wav" id="9_u6rad"]
+[ext_resource type="PackedScene" uid="uid://o27u5krdqb62" path="res://Scenes/UI/UI.tscn" id="10_qgnpb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhunq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k7ict"]
+height = 1.2
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_68wta"]
+height = 1.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bhunq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_k7ict"]
+radius = 1.209
+
+[node name="Player" type="CharacterBody3D" unique_id=469422006]
+collision_layer = 2
+collision_mask = 9
+floor_snap_length = 0.2
+script = ExtResource("1_kdo5b")
+
+[node name="Combat" type="Node" parent="." unique_id=1829310361]
+script = ExtResource("2_6n2cs")
+UI_path = NodePath("../UI")
+max_mana = 200.0
+mana_gain_mod = 2.0
+left_spell_type = 2
+right_spell_type = 3
+
+[node name="NormalCollision" type="CollisionShape3D" parent="." unique_id=1083743219]
+shape = SubResource("CapsuleShape3D_bhunq")
+debug_color = Color(0, 0.6, 0.69803923, 0.6666667)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NormalCollision" unique_id=2097862558]
+mesh = SubResource("CapsuleMesh_bhunq")
+
+[node name="SlideCollision" type="CollisionShape3D" parent="." unique_id=732937491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40409476, 0)
+shape = SubResource("CapsuleShape3D_k7ict")
+debug_color = Color(0.9273253, 3.4846664e-05, 0.667028, 0.6666667)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SlideCollision" unique_id=170012668]
+mesh = SubResource("CapsuleMesh_68wta")
+
+[node name="Head" type="Node3D" parent="." unique_id=1326759573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1910088690]
+near = 0.01
+
+[node name="Right_Spell_Spawn" type="Marker3D" parent="Head/Camera3D" unique_id=1385046776]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3901411, -0.115736246, -0.505494)
+
+[node name="Left_Spell_Spawn" type="Marker3D" parent="Head/Camera3D" unique_id=1093797762]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41726235, -0.115736246, -0.505494)
+
+[node name="AimAssist" type="RayCast3D" parent="Head/Camera3D" unique_id=1625247997]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -20)
+collision_mask = 9
+
+[node name="BorderShader" parent="Head/Camera3D" unique_id=1110127579 instance=ExtResource("3_f32hl")]
+
+[node name="FloorChecker" type="Area3D" parent="." unique_id=1348423522]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorChecker" unique_id=862448457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6029131, 0)
+shape = SubResource("SphereShape3D_bhunq")
+debug_color = Color(0.90558654, 0.3048343, 0, 0.41960785)
+
+[node name="NPCChecker" type="Area3D" parent="." unique_id=808646089]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCChecker" unique_id=937070149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.068654925, 0)
+shape = SubResource("SphereShape3D_k7ict")
+debug_color = Color(1, 0.33364996, 0.596927, 0.41960785)
+
+[node name="UI" parent="." unique_id=753733901 instance=ExtResource("10_qgnpb")]
+
+[node name="PlayerAudio" type="Node" parent="." unique_id=1204767135]
+script = ExtResource("5_6n2cs")
+
+[node name="Running" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=1721402892]
+unique_name_in_owner = true
+stream = ExtResource("4_rw1er")
+volume_db = -8.0
+
+[node name="Jump" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=143305410]
+unique_name_in_owner = true
+stream = ExtResource("5_t85qy")
+volume_db = -8.0
+
+[node name="JumpLand" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=2044813445]
+unique_name_in_owner = true
+stream = ExtResource("6_fpoit")
+volume_db = -5.0
+
+[node name="Slide" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=1112154175]
+unique_name_in_owner = true
+stream = ExtResource("7_p8x5i")
+volume_db = 5.0
+
+[node name="SlideStart" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=1086960223]
+unique_name_in_owner = true
+stream = ExtResource("8_s4gs6")
+
+[node name="Wrong" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=824858420]
+unique_name_in_owner = true
+stream = ExtResource("9_u6rad")
+volume_db = -5.0

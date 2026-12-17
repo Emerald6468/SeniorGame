@@ -15,15 +15,20 @@ func set_scene(name):
 	match name:
 		"Hub":  start_scene_path = ("res://Scenes/Zones/Hub/hub_blockout_v2.tscn")
 		"Hall1": start_scene_path = ("res://Scenes/Zones/Zone1/Halls/hall_1.tscn")
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void: 
-	set_scene(start_scene_name)
 	STARTING_SCENE = load(start_scene_path)
 	var starting_scene = STARTING_SCENE.instantiate()
 	add_child(starting_scene)
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void: 
+	set_scene(start_scene_name)
+	print("final"+str(SaveSystem.load_game()["current_items"]))
+	item_effects()
+			
+
+func item_effects():
 	var item_amounts = item_selector.cur_items
 	SaveSystem.alter_save(cur_slot,"ItemDictionary",item_amounts)
-	print("final"+str(SaveSystem.load_game()["current_items"]))
 	for item in item_amounts:
 		match item:
 			"SpeedBoost":for i in range(item_amounts[item]):
@@ -33,9 +38,7 @@ func _ready() -> void:
 				ItemManager.size_modifier += 3
 			"JumpTime":for i in range(item_amounts[item]):
 				ItemManager.jump_height_mod += .3
-			
-
-
+	
 
 func game_clock():
 	if !timer:
