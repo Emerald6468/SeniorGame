@@ -22,6 +22,7 @@ func toggle_speedlines(slide):
 		speed_lines_shader.hide()
 
 func _ready() -> void:
+	hurt_shader.hide()
 	pass # Replace with function body.
 
 func wand_animation(hand,s_name):
@@ -32,7 +33,7 @@ func wand_animation(hand,s_name):
 			if !left_hand.is_playing(): left_hand.play(str(s_name))
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 @warning_ignore("unused_parameter")
-func _process(delta: float) -> void:
+func _process(delta: float) -> void: 
 	#print(str(cur_mana))
 	#mana bar
 	mana.value = cur_mana

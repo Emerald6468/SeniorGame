@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://q1bcuxedsge5"]
 
-[ext_resource type="Script" uid="uid://dq8yy2opcev4e" path="res://Scripts/Player/oldplayer.gd" id="1_68wta"]
+[ext_resource type="Script" uid="uid://dq8yy2opcev4e" path="res://Scripts/Player/player.gd" id="1_68wta"]
 [ext_resource type="Script" uid="uid://etlijeeg1lie" path="res://Scripts/Player/Combat.gd" id="2_68wta"]
 [ext_resource type="PackedScene" uid="uid://deqlkyw53gem7" path="res://Scripts/Shaders/border_shader.tscn" id="2_k7ict"]
 [ext_resource type="AudioStream" uid="uid://tp4khmc0ak8x" path="res://Assets/Audio/Old SFX/Running.wav" id="2_pv3ct"]
@@ -10,6 +10,12 @@
 [ext_resource type="AudioStream" uid="uid://c6hbuyu8cokal" path="res://Assets/Audio/Old SFX/SFX_air_woosh(1).wav" id="5_v34u6"]
 [ext_resource type="AudioStream" uid="uid://p0oe7u4bdlgl" path="res://Assets/Audio/Old SFX/Slidestart.wav" id="6_ak25i"]
 [ext_resource type="AudioStream" uid="uid://xw121ahg4geb" path="res://Assets/Audio/Old SFX/Wrong.wav" id="7_fdt7q"]
+[ext_resource type="Script" uid="uid://bcbkjuss3l00y" path="res://Scripts/Player/Jumping.gd" id="11_b8ttq"]
+[ext_resource type="Script" uid="uid://fmc77761gqwf" path="res://Scripts/Player/CameraManager.gd" id="12_ofsyp"]
+
+[sub_resource type="Curve" id="Curve_b8ttq"]
+_data = [Vector2(0.007462688, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 2.1994948, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhunq"]
 
@@ -31,6 +37,7 @@ collision_layer = 2
 collision_mask = 9
 floor_snap_length = 0.2
 script = ExtResource("1_68wta")
+slide_curve = SubResource("Curve_b8ttq")
 
 [node name="Combat" type="Node" parent="." unique_id=1829310361]
 script = ExtResource("2_68wta")
@@ -56,9 +63,11 @@ debug_color = Color(0.9273253, 3.4846664e-05, 0.667028, 0.6666667)
 mesh = SubResource("CapsuleMesh_68wta")
 
 [node name="Head" type="Node3D" parent="." unique_id=1326759573]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1910088690]
+unique_name_in_owner = true
 near = 0.01
 
 [node name="Right_Spell_Spawn" type="Marker3D" parent="Head/Camera3D" unique_id=1385046776]
@@ -92,28 +101,41 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.068654925, 0)
 shape = SubResource("SphereShape3D_k7ict")
 debug_color = Color(1, 0.33364996, 0.596927, 0.41960785)
 
-[node name="Running" type="AudioStreamPlayer" parent="." unique_id=1721402892]
+[node name="UI" parent="." unique_id=753733901 instance=ExtResource("3_v1l4e")]
+
+[node name="PlayerAudio" type="Node" parent="." unique_id=1857651805]
+
+[node name="Running" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=1721402892]
+unique_name_in_owner = true
 stream = ExtResource("2_pv3ct")
 volume_db = -8.0
 
-[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=143305410]
+[node name="Jump" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=143305410]
+unique_name_in_owner = true
 stream = ExtResource("4_v34u6")
 volume_db = -8.0
 
-[node name="JumpLand" type="AudioStreamPlayer" parent="." unique_id=2044813445]
+[node name="JumpLand" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=2044813445]
+unique_name_in_owner = true
 stream = ExtResource("3_cb7df")
 volume_db = -5.0
 
-[node name="Slide" type="AudioStreamPlayer" parent="." unique_id=1112154175]
+[node name="Slide" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=1112154175]
+unique_name_in_owner = true
 stream = ExtResource("5_v34u6")
 volume_db = 5.0
 
-[node name="SlideStart" type="AudioStreamPlayer" parent="." unique_id=1086960223]
+[node name="SlideStart" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=1086960223]
+unique_name_in_owner = true
 stream = ExtResource("6_ak25i")
 
-[node name="Wrong" type="AudioStreamPlayer" parent="." unique_id=824858420]
+[node name="Wrong" type="AudioStreamPlayer" parent="PlayerAudio" unique_id=824858420]
 unique_name_in_owner = true
 stream = ExtResource("7_fdt7q")
 volume_db = -5.0
 
-[node name="UI" parent="." unique_id=753733901 instance=ExtResource("3_v1l4e")]
+[node name="Jumping" type="Node" parent="." unique_id=934442682]
+script = ExtResource("11_b8ttq")
+
+[node name="Camera" type="Node" parent="." unique_id=1847276562]
+script = ExtResource("12_ofsyp")

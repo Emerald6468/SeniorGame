@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnemr2an3w41g"]
 
-[ext_resource type="PackedScene" uid="uid://q1bcuxedsge5" path="res://Scenes/Prefabs/player.tscn" id="1_05r2y"]
 [ext_resource type="Texture2D" uid="uid://c50dme8fkyjf1" path="res://Assets/Placeholder/templategrid_albedo.png" id="1_aaow1"]
+[ext_resource type="PackedScene" uid="uid://dosfs42p828bn" path="res://Scenes/Prefabs/newplayer.tscn" id="3_gl5sm"]
 [ext_resource type="Sky" uid="uid://ddv37ae8addi1" path="res://Assets/Sky/purplesky.tres" id="3_qv700"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gl5sm"]
@@ -18,9 +18,6 @@ sky = ExtResource("3_qv700")
 albedo_texture = ExtResource("1_aaow1")
 
 [node name="BasicMovementTest" type="Node3D" unique_id=1730153282]
-
-[node name="Player" parent="." unique_id=469422006 instance=ExtResource("1_05r2y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.699963, 2.2951248, -24.407276)
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=633388165 groups=["Collidable_enviroment"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -45.62406)
@@ -160,3 +157,6 @@ material_override = SubResource("StandardMaterial3D_qv700")
 use_collision = true
 collision_mask = 15
 size = Vector3(1, 29.544174, 26.378)
+
+[node name="Player" parent="." unique_id=469422006 instance=ExtResource("3_gl5sm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1343007, 0)

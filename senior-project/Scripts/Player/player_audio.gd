@@ -16,6 +16,8 @@ func playz(Name:String):
 		"slide": audio = slide
 		"slide_start": audio = slide_start
 		"wrong": audio = wrong
+		_:print("not correct name");return false
 		
-	if audio.playing: 
-	
+	if !audio.playing: audio.play();return true
+	else:return false
+		
